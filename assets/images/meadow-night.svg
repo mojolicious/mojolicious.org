@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="798" height="100" viewBox="0 350 798 100">
   <linearGradient id="g" x2="0" y1="422" y2="450" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#3d5228"/>
-    <stop offset="1" stop-color="#26361f"/>
+    <stop stop-color="#527a36"/>
+    <stop offset="1" stop-color="#35562b"/>
   </linearGradient>
   <radialGradient id="h">
     <stop offset=".4" stop-color="#a6f2b8" stop-opacity=".45"/>
@@ -12,7 +12,7 @@
     <g stroke="none"><circle cx="194.5" cy="415.5" r="5.5"/><circle cx="564.5" cy="421.5" r="5.5"/><circle cx="761.5" cy="406.5" r="5.5"/></g>
   </g>
   <path fill="url(#g)" d="M-4 434h4l95-8 176 6 166-10 94 12 183-8 84 8h4v20H-4z"/>
-  <path fill="none" stroke="#2f6248" stroke-width="3" d="M98.5 405v33M310.5 438v-16.5c0-11.4 14-.2 14-10.8V395M454.5 384l-1 53M477.5 357v80M500.5 411v26M665.5 441v-21.8c0-12.2-20-.6-20-11.7v-20"/>
-  <g fill="#2f6248"><circle cx="98.5" cy="405.5" r="5.5"/><circle cx="98.5" cy="438.5" r="5.5"/><circle cx="324.5" cy="394.5" r="5.5"/><circle cx="310.5" cy="438.5" r="5.5"/><circle cx="454.5" cy="384.5" r="5.5"/><circle cx="453.5" cy="437.5" r="5.5"/><circle cx="477.5" cy="357.5" r="5.5"/><circle cx="477.5" cy="437.5" r="5.5"/><circle cx="500.5" cy="411.5" r="5.5"/><circle cx="500.5" cy="437.5" r="5.5"/><circle cx="645.5" cy="384.5" r="5.5"/><circle cx="665.5" cy="437.5" r="5.5"/></g>
+  <path fill="none" stroke="#3a8058" stroke-width="3" d="M98.5 405v33M310.5 438v-16.5c0-11.4 14-.2 14-10.8V395M454.5 384l-1 53M477.5 357v80M500.5 411v26M665.5 441v-21.8c0-12.2-20-.6-20-11.7v-20"/>
+  <g fill="#3a8058"><circle cx="98.5" cy="405.5" r="5.5"/><circle cx="98.5" cy="438.5" r="5.5"/><circle cx="324.5" cy="394.5" r="5.5"/><circle cx="310.5" cy="438.5" r="5.5"/><circle cx="454.5" cy="384.5" r="5.5"/><circle cx="453.5" cy="437.5" r="5.5"/><circle cx="477.5" cy="357.5" r="5.5"/><circle cx="477.5" cy="437.5" r="5.5"/><circle cx="500.5" cy="411.5" r="5.5"/><circle cx="500.5" cy="437.5" r="5.5"/><circle cx="645.5" cy="384.5" r="5.5"/><circle cx="665.5" cy="437.5" r="5.5"/></g>
   <g fill="#a6f2b8"><circle cx="98.5" cy="405.5" r="7.5" fill="url(#h)"/><circle cx="98.5" cy="405.5" r="4"/><circle cx="324.5" cy="394.5" r="7.5" fill="url(#h)"/><circle cx="324.5" cy="394.5" r="4"/><circle cx="454.5" cy="384.5" r="7.5" fill="url(#h)"/><circle cx="454.5" cy="384.5" r="4"/><circle cx="477.5" cy="357.5" r="7.5" fill="url(#h)"/><circle cx="477.5" cy="357.5" r="4"/><circle cx="500.5" cy="411.5" r="7.5" fill="url(#h)"/><circle cx="500.5" cy="411.5" r="4"/><circle cx="645.5" cy="384.5" r="7.5" fill="url(#h)"/><circle cx="645.5" cy="384.5" r="4"/></g>
 </svg>

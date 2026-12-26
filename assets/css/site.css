@@ -165,7 +165,7 @@ html[data-lang=python] [data-set-lang=python] {
   height: calc(100px * var(--meadow));
 }
 .sky::after {
-  background-image: url(../images/meadow-night.svg), linear-gradient(#324424, #26361f);
+  background-image: url(../images/meadow-night.svg), linear-gradient(#446830, #35562b);
   opacity: 0;
 }
 html[data-bs-theme=dark] .sky::before, html[data-bs-theme=dark] .sky::after, html[data-bs-theme=dark] .scene-night {
@@ -474,10 +474,19 @@ html[data-bs-theme=dark] .butterfly-outline {
   fill: var(--mojo-bg);
 }
 html[data-bs-theme=dark] .butterfly-body {
-  fill: #d8b48a;
+  fill: #b8977a;
 }
 html[data-bs-theme=dark] .butterfly-body path {
-  stroke: #d8b48a;
+  stroke: #b8977a;
+}
+html[data-bs-theme=dark] .butterfly-spots {
+  fill: #dca640;
+}
+html[data-bs-theme=dark] .butterfly stop:first-child {
+  stop-color: #b53a2a;
+}
+html[data-bs-theme=dark] .butterfly stop:last-child {
+  stop-color: #d69a2e;
 }
 .card-box, .panel {
   border-radius: 0.5rem;
