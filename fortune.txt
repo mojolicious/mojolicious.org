@@ -1,4 +1,4 @@
-100% Egyptian Cotton Websockets
+100% Egyptian Cotton WebSockets
 11,907 commits closer to perfection
 9 out of 10 penguins recommend Mojolicious
 Do not taunt happy fun web framework
