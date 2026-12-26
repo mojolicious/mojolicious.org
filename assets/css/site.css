@@ -223,7 +223,7 @@ html[data-bs-theme=dark] .cloud-bottom {
 }
 /* Far away behind the clouds, and asleep at night */
 .birds {
-  animation: 105s linear -34s infinite migrate;
+  animation: 130s linear -34s infinite migrate;
   fill: #7f9bad;
   overflow: visible;
   position: absolute;
@@ -341,7 +341,7 @@ html[data-bs-theme=dark] .balloon-ropes {
 }
 @keyframes migrate {
   from { transform: translate(-80px, 14px); }
-  87%, to { transform: translate(calc(100vw + 10px), -22px); }
+  70%, to { transform: translate(calc(100vw + 10px), -22px); }
 }
 @keyframes sway {
   from { rotate: -4deg; }
