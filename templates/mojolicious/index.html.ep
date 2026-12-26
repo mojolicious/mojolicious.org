@@ -81,6 +81,7 @@
   </section>
 
   <section class="section">
+    %= include 'mojolicious/tape'
     <h2>Duct tape for the web</h2>
     <p class="mojo-text">
       A web page, a WebSocket, an HTTP client and an HTML parser, all in one file. Once it gets too big for that, you can
@@ -98,6 +99,7 @@
   </section>
 
   <section class="section">
+    %= include 'mojolicious/box'
     <h2>What’s in the box</h2>
     <p>
       The same ideas in every language, from decades of experience with Catalyst and Mojolicious. And each version feels

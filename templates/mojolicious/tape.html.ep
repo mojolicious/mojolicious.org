@@ -1,0 +1,19 @@
+<svg class="floater floater-tape" viewBox="8 16 118 82" aria-hidden="true">
+  <g class="floater-flight"><g transform="rotate(-8 64 57)">
+    <path class="red" d="M12 38A42 17 0 0 0 96 38v7.6A42 17 0 0 1 12 45.6z"/>
+    <path class="yellow" d="M12 45.2A42 17 0 0 0 96 45.2v7.6A42 17 0 0 1 12 52.8z"/>
+    <path class="green" d="M12 52.4A42 17 0 0 0 96 52.4v7.6A42 17 0 0 1 12 60z"/>
+    <path class="blue" d="M12 59.6A42 17 0 0 0 96 59.6v7.6A42 17 0 0 1 12 67.2z"/>
+    <path class="purple" d="M12 66.8A42 17 0 0 0 96 66.8v7.2A42 17 0 0 1 12 74z"/>
+    <path fill-opacity=".14" d="M54 55A42 17 0 0 0 96 38v36A42 17 0 0 1 54 91z"/>
+    <path class="red" d="M53 55h1C80 55 98 52 120 54l3.5 3.6-3.5 4C98 59.6 80 62.6 54 62.6h-1z"/>
+    <path class="yellow" d="M53 62.2h1C80 62.2 98 59.2 120 61.2l3.5 3.6-3.5 4C98 66.8 80 69.8 54 69.8h-1z"/>
+    <path class="green" d="M53 69.4h1C80 69.4 98 66.4 120 68.4l3.5 3.6-3.5 4C98 74 80 77 54 77h-1z"/>
+    <path class="blue" d="M53 76.6h1C80 76.6 98 73.6 120 75.6l3.5 3.6-3.5 4C98 81.2 80 84.2 54 84.2h-1z"/>
+    <path class="purple" d="M53 83.8h1C80 83.8 98 80.8 120 82.8l3.5 3.6-3.5 3.6C98 88 80 91 54 91h-1z"/>
+    <ellipse class="tape-side" cx="54" cy="38" rx="42" ry="17"/>
+    <ellipse class="tape-layer" cx="54" cy="38" rx="33" ry="13"/>
+    <ellipse class="tape-core" cx="54" cy="38" rx="25" ry="9.8"/>
+    <ellipse class="tape-hole" cx="54" cy="38.8" rx="22" ry="8.2"/>
+  </g></g>
+</svg>

@@ -141,7 +141,7 @@ html[data-lang=python] [data-set-lang=python] {
 /* Title graphic, dawn and dusk take a moment */
 .sky {
   background: linear-gradient(#caecf6 73%, #f6fcfe);
-  height: clamp(15.5rem, 56.4vw, 450px);
+  height: clamp(11.5rem, 40.1vw, 320px);
   overflow: hidden;
   position: relative;
   --meadow: 1;
@@ -171,17 +171,12 @@ html[data-lang=python] [data-set-lang=python] {
 html[data-bs-theme=dark] .sky::before, html[data-bs-theme=dark] .sky::after, html[data-bs-theme=dark] .scene-night {
   opacity: 1;
 }
-html[data-bs-theme=dark] .scene-night[filter] {
-  opacity: 0.4;
-}
-html[data-bs-theme=dark] :is(.meadow, .scene-day) {
+html[data-bs-theme=dark] .meadow {
   opacity: 0;
-}
-.scene-day, .scene-night {
-  transition: opacity 0.8s;
 }
 .scene-night {
   opacity: 0;
+  transition: opacity 0.8s;
 }
 .scene {
   display: block;
@@ -206,13 +201,6 @@ html[data-bs-theme=dark] :is(.meadow, .scene-day) {
     display: inline;
   }
 }
-.scene-headline {
-  fill: #000;
-  transition: fill 0.8s;
-}
-html[data-bs-theme=dark] .scene-headline {
-  fill: #fff;
-}
 .cloud-top, .cloud-bottom {
   stop-color: #fff;
   transition: stop-color 0.8s;
@@ -226,18 +214,6 @@ html[data-bs-theme=dark] .cloud-top {
 html[data-bs-theme=dark] .cloud-bottom {
   stop-color: #8f9dbb;
 }
-.red { fill: #dc6a5b; }
-.yellow { fill: #ecc565; }
-.green { fill: #abc652; }
-.blue { fill: #6fb2e4; stroke: #6fb2e4; stroke-width: 0.6; }
-.purple { fill: #9f83c4; }
-.scene-download:focus-visible {
-  outline: none;
-}
-.scene-download:focus-visible path:first-child {
-  stroke: #388bfd;
-  stroke-width: 2;
-}
 .scene-cloud {
   animation: drift 23s ease-in-out infinite alternate;
 }
@@ -250,9 +226,10 @@ html[data-bs-theme=dark] .cloud-bottom {
   position: absolute;
   transform-origin: 50% 25%;
 }
+/* Just high enough to never touch the tallest plants */
 .balloon-leader {
+  bottom: calc(100px * var(--meadow) + 1.75rem);
   right: 9%;
-  top: 48%;
 }
 .balloon svg {
   animation: 37s ease-in-out infinite alternate wander, 5s ease-in-out infinite alternate bob,
@@ -266,8 +243,8 @@ html[data-bs-theme=dark] .cloud-bottom {
   display: none;
 }
 .balloon-second {
+  bottom: calc(100px * var(--meadow) + 1.75rem);
   left: max(15%, 50% - 660px);
-  top: 50%;
 }
 .balloon-second svg {
   animation-delay: -20s, -2s, -3s;
@@ -290,6 +267,11 @@ html[data-bs-theme=dark] .cloud-bottom {
 }
 .balloon-third .balloon-burner {
   animation-delay: -8s;
+}
+@media (min-width: 1400px) {
+  .balloon-leader {
+    right: 12%;
+  }
 }
 @media (min-width: 1200px) {
   .balloon-second, .balloon-third {
@@ -455,20 +437,64 @@ html[data-bs-theme=dark] .balloon-ropes {
   initial-value: 0;
   syntax: '<number>';
 }
-.butterfly {
+.floater {
   float: right;
   height: auto;
   margin: 0.4375rem var(--mojo-pad) 0 1rem;
   overflow: visible;
   width: 4.5rem;
 }
-.butterfly-flight {
+.floater-flight {
   animation: 6s ease-in-out infinite alternate flutter;
   transform: translateY(calc(var(--flutter) * 1px));
 }
+.floater-tape {
+  width: 5.75rem;
+}
+.floater-tape .floater-flight {
+  animation-delay: -3s;
+  animation-duration: 9s;
+}
+.floater-box {
+  width: 5.75rem;
+}
+.floater-box .floater-flight {
+  animation-delay: -5s;
+  animation-duration: 8s;
+}
+.red { fill: #dc6a5b; }
+.yellow { fill: #ecc565; }
+.green { fill: #abc652; }
+.blue { fill: #6fb2e4; }
+.purple { fill: #9f83c4; }
+.tape-side { fill: #efe9e0; }
+.tape-layer { fill: none; stroke: #dcd4c8; }
+.tape-core { fill: #cf9a58; }
+.tape-hole { fill: #7a5028; }
+.cardboard-top { stop-color: #e3b77c; }
+.cardboard-bottom { stop-color: #cf9a58; }
+.cardboard-flap { fill: #edcb99; }
+.cardboard-ink, .butterfly-outline, .butterfly-body { fill: #3a2412; }
+.inside-top { stop-color: #8a5c2c; }
+.inside-bottom { stop-color: #5f3c19; }
+html[data-bs-theme=dark] .red { fill: #b9574a; }
+html[data-bs-theme=dark] .yellow { fill: #cda551; }
+html[data-bs-theme=dark] .green { fill: #8fa747; }
+html[data-bs-theme=dark] .blue { fill: #5a94bf; }
+html[data-bs-theme=dark] .purple { fill: #836ba6; }
+html[data-bs-theme=dark] .tape-side { fill: #b9b0a4; }
+html[data-bs-theme=dark] .tape-layer { stroke: #a0978b; }
+html[data-bs-theme=dark] .tape-core { fill: #8a6236; }
+html[data-bs-theme=dark] .tape-hole { fill: #4a3018; }
+html[data-bs-theme=dark] .cardboard-top { stop-color: #b88a52; }
+html[data-bs-theme=dark] .cardboard-bottom { stop-color: #9a6c3a; }
+html[data-bs-theme=dark] .cardboard-flap { fill: #c79d68; }
+html[data-bs-theme=dark] .cardboard-ink { fill: #22140a; }
+html[data-bs-theme=dark] .inside-top { stop-color: #ffe2a6; }
+html[data-bs-theme=dark] .inside-bottom { stop-color: #e9a94f; }
 .butterfly-body path {
   fill: none;
-  stroke: #000;
+  stroke: #3a2412;
 }
 html[data-bs-theme=dark] .butterfly-outline {
   fill: var(--mojo-bg);
@@ -933,8 +959,8 @@ html[data-bs-theme=light] .mojo-perldoc {
     --meadow: 0.7;
   }
   .balloon-leader {
+    bottom: calc(100px * var(--meadow) + 0.75rem);
     right: 5%;
-    top: 44%;
   }
   .balloon-leader svg {
     height: auto;
@@ -973,8 +999,11 @@ html[data-bs-theme=light] .mojo-perldoc {
     grid-column: 3;
     margin-left: -0.25rem;
   }
-  .butterfly {
+  .floater {
     width: 3.75rem;
+  }
+  .floater-tape, .floater-box {
+    width: 5rem;
   }
   .docs {
     grid-template-columns: 1fr;
