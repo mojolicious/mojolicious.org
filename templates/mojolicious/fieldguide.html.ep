@@ -41,7 +41,7 @@
     <clipPath id="guide-back"><path d="M34 22C28 22.8 19.6 19 20 14.5V88.500C19.6 93 28 96.8 34 96z"/></clipPath>
   </defs>
   <g class="floater-flight">
-    <g transform="rotate(2 52 52)">
+    <g transform="rotate(-4 52 52)">
       <path class="guide-back" transform="matrix(1 -.14 0 1 20 14.5)" d="M0 0H47Q50.5 0 50.5 3.5V70.5Q50.5 74 47 74H0z"/>
       <path class="guide-ribbon" d="M57 88L62.5 87.200V99.500L59.6 97.4 57 100.300z"/>
       <path fill="url(#guide-paper)" d="M33.5 23.500C28 23.8 21 20.5 21.5 16.600L68.5 10 81.5 16.800V22L34 28z"/>

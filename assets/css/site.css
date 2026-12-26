@@ -857,9 +857,23 @@ html[data-bs-theme=dark] .panel {
 .goods-tile:hover svg {
   transform: translateY(-0.1875rem);
 }
-.book-cover { fill: #1c2b33; }
-.book-pages { fill: #dfe3e6; }
+.goods-book {
+  --cover: #263a45;
+  --cover-high: #42606e;
+  --cover-low: #17242b;
+  --pages: #fffaf0;
+  --pages-low: #ddd3c1;
+  margin-right: 1.25rem;
+}
+.book-back { fill: var(--cover-low); }
+.book-edge { fill: #59788a; }
+.book-sheets {
+  fill: none;
+  stroke: #d3c8b4;
+  stroke-width: 5;
+}
 .shirt { fill: #202226; }
+.shirt-folds { fill-opacity: 0.25; }
 .shirt-inside { fill: #121316; }
 .shirt-seams {
   fill: none;
@@ -867,8 +881,15 @@ html[data-bs-theme=dark] .panel {
   stroke-opacity: 0.1;
   stroke-width: 3;
 }
-html[data-bs-theme=dark] .book-cover { fill: #2b414c; }
-html[data-bs-theme=dark] .book-pages { fill: #aeb8c0; }
+html[data-bs-theme=dark] .goods-book {
+  --cover: #35505d;
+  --cover-high: #54748a;
+  --cover-low: #22353f;
+  --pages: #d8ccb6;
+  --pages-low: #a3957d;
+}
+html[data-bs-theme=dark] .book-edge { fill: #6d8d9e; }
+html[data-bs-theme=dark] .book-sheets { stroke: #ab9d85; }
 html[data-bs-theme=dark] .shirt { fill: #3b434f; }
 html[data-bs-theme=dark] .shirt-inside { fill: #262c35; }
 .mojo-footer {
