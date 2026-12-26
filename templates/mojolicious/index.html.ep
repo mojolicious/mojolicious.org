@@ -45,6 +45,7 @@
   </div>
 
   <section id="install" class="section">
+    %= include 'mojolicious/seedling'
     <h2>Getting started</h2>
     <p class="lang lang-perl mojo-text">
       Three lines are a whole web application. All you need is Perl 5.26 or newer, and we recommend a

@@ -444,10 +444,80 @@ html[data-bs-theme=dark] .balloon-ropes {
   overflow: visible;
   width: 4.5rem;
 }
+/* Stand right above the panel, no matter how many lines of text there are */
+@media (min-width: 640px) {
+  .section:has(> .floater) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .section > .floater {
+    align-self: end;
+    grid-area: 1 / 2 / span 2;
+    margin-bottom: 1rem;
+    margin-top: -2rem;
+  }
+  .section > .floater ~ div {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .section > .floater ~ h2, .section > .floater ~ p { grid-column: 1; }
+}
 .floater-flight {
   animation: 6s ease-in-out infinite alternate flutter;
   transform: translateY(calc(var(--flutter) * 1px));
 }
+.floater-seedling {
+  --bud: #51954a;
+  --bud-high: #8cc97a;
+  --bud-low: #3f7a3a;
+  --marker: #f6dfb8;
+  --marker-low: #d9ac6c;
+  --pot: #d9825a;
+  --pot-high: #e59a72;
+  --pot-low: #b05f3e;
+  --rim: #e0906a;
+  --rim-high: #efab85;
+  --rim-low: #bb6a47;
+  --soil: #6b4a30;
+  --soil-low: #4a3018;
+  margin-right: calc(var(--mojo-pad) + 1.25rem);
+  width: 3.125rem;
+}
+html[data-bs-theme=dark] .floater-seedling {
+  --bud: #a6f2b8;
+  --bud-high: #c9f8d3;
+  --bud-low: #7fd296;
+  --marker: #cdb086;
+  --marker-low: #a37c49;
+  --pot: #a5613f;
+  --pot-high: #b5744f;
+  --pot-low: #7a402a;
+  --rim: #ae6d4b;
+  --rim-high: #c28562;
+  --rim-low: #854a31;
+  --soil: #4a3322;
+  --soil-low: #2e1d10;
+}
+.floater-seedling .floater-flight {
+  animation-delay: -5s;
+  animation-duration: 8s;
+}
+.pot-edge { fill: #f9cdb2; }
+.pot-inside { fill: #9c5236; }
+.seedling-stem {
+  fill: none;
+  stroke: #51954a;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+/* At night it glows like the plants in the title image */
+.seedling-glow {
+  display: none;
+}
+html[data-bs-theme=dark] .pot-edge { fill: #d6a283; }
+html[data-bs-theme=dark] .pot-inside { fill: #63331f; }
+html[data-bs-theme=dark] .seedling-stem { stroke: #4b9a66; }
+html[data-bs-theme=dark] .seedling-glow { display: inline; }
 .floater-tape {
   width: 5.75rem;
 }
@@ -1026,6 +1096,10 @@ html[data-bs-theme=light] .mojo-perldoc {
   }
   .floater-pencil {
     width: 4.125rem;
+  }
+  .floater-seedling {
+    margin-right: calc(var(--mojo-pad) + 0.75rem);
+    width: 2.75rem;
   }
   .docs {
     grid-template-columns: 1fr;

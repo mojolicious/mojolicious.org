@@ -1,0 +1,51 @@
+<svg class="floater floater-seedling" viewBox="20 4 60 94" aria-hidden="true">
+  <defs>
+    <linearGradient id="pot-body">
+      <stop style="stop-color: var(--pot-high)"/>
+      <stop offset=".45" style="stop-color: var(--pot)"/>
+      <stop offset="1" style="stop-color: var(--pot-low)"/>
+    </linearGradient>
+    <linearGradient id="pot-rim">
+      <stop style="stop-color: var(--rim-high)"/>
+      <stop offset=".45" style="stop-color: var(--rim)"/>
+      <stop offset="1" style="stop-color: var(--rim-low)"/>
+    </linearGradient>
+    <linearGradient id="pot-soil" x2="0" y2="1">
+      <stop style="stop-color: var(--soil-low)"/>
+      <stop offset="1" style="stop-color: var(--soil)"/>
+    </linearGradient>
+    <linearGradient id="pot-marker">
+      <stop style="stop-color: var(--marker)"/>
+      <stop offset="1" style="stop-color: var(--marker-low)"/>
+    </linearGradient>
+    <radialGradient id="seedling-bud" cx=".36" cy=".32" r=".75">
+      <stop style="stop-color: var(--bud-high)"/>
+      <stop offset=".6" style="stop-color: var(--bud)"/>
+      <stop offset="1" style="stop-color: var(--bud-low)"/>
+    </radialGradient>
+    <radialGradient id="seedling-glow">
+      <stop offset=".35" stop-color="#a6f2b8" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#a6f2b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="floater-flight">
+    <g transform="rotate(-4 50 56)">
+      <path fill="url(#pot-body)" d="M27.5 66L33 93C33.6 98.5 66.4 98.5 67 93L72.5 66z"/>
+      <path fill-opacity=".14" d="M27.5 66H72.5L71 74C62 80.5 38 80.5 29 74z"/>
+      <path fill="url(#pot-rim)" d="M23 57V66C23 75.5 77 75.5 77 66V57z"/>
+      <ellipse class="pot-edge" cx="50" cy="57" rx="27" ry="7.5"/>
+      <ellipse class="pot-inside" cx="50" cy="57.2" rx="25" ry="6.5"/>
+      <path fill="url(#pot-soil)" d="M26.5 59.3C31 54.5 40 53.6 50 53.6S69 54.5 73.5 59.3C69 62.5 60 63.7 50 63.7S31 62.5 26.5 59.3z"/>
+      <path class="seedling-stem" d="M42 59V43C42 32 56 38 56 28V17M42 50C42 42 31 46 31 38"/>
+      <g class="seedling-glow" fill="url(#seedling-glow)">
+        <circle cx="56" cy="14" r="14"/><circle cx="31" cy="35" r="10"/>
+      </g>
+      <circle fill="url(#seedling-bud)" cx="56" cy="14" r="7.5"/>
+      <circle fill="url(#seedling-bud)" cx="31" cy="35" r="5.2"/>
+      <g transform="rotate(9 65 59)">
+        <path fill="url(#pot-marker)" d="M58.5 38C58.5 35.5 60 34.5 62 34.5H69C71 34.5 72.5 35.5 72.5 38V50L67.5 60H63.5L58.5 50z"/>
+        <path class="red" transform="translate(65.5 43.5) scale(1.15)" d="M0 4C-6 -.5 -4.5 -5 -2 -5C-.8 -5 0 -4 0 -3.2C0 -4 .8 -5 2 -5C4.5 -5 6 -.5 0 4z"/>
+      </g>
+    </g>
+  </g>
+</svg>
