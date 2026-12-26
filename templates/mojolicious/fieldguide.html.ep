@@ -1,0 +1,67 @@
+<svg class="floater floater-guide" viewBox="15 4 74 96" aria-hidden="true">
+  <defs>
+    <linearGradient id="guide-cloth" x2="1" y2=".8">
+      <stop style="stop-color: var(--cloth)"/>
+      <stop offset="1" style="stop-color: var(--cloth-low)"/>
+    </linearGradient>
+    <linearGradient id="guide-spine">
+      <stop style="stop-color: var(--cloth-low)"/>
+      <stop offset=".45" style="stop-color: var(--cloth-high)"/>
+      <stop offset="1" style="stop-color: var(--cloth-low)"/>
+    </linearGradient>
+    <linearGradient id="guide-paper" x2="1">
+      <stop style="stop-color: var(--paper-low)"/>
+      <stop offset=".35" style="stop-color: var(--paper)"/>
+      <stop offset="1" style="stop-color: var(--paper)"/>
+    </linearGradient>
+    <linearGradient id="guide-sky" x2="0" y2="1">
+      <stop style="stop-color: var(--sky)"/>
+      <stop offset="1" style="stop-color: var(--sky-low)"/>
+    </linearGradient>
+    <linearGradient id="guide-grass" x2="0" y2="1">
+      <stop style="stop-color: var(--grass)"/>
+      <stop offset="1" style="stop-color: var(--grass-low)"/>
+    </linearGradient>
+    <linearGradient id="guide-hinge">
+      <stop stop-opacity=".22"/>
+      <stop offset=".5" stop-opacity=".05"/>
+      <stop offset=".6" stop-opacity=".16"/>
+      <stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="guide-bud" cx=".36" cy=".32" r=".75">
+      <stop style="stop-color: var(--bud-high)"/>
+      <stop offset=".6" style="stop-color: var(--bud)"/>
+      <stop offset="1" style="stop-color: var(--bud-low)"/>
+    </radialGradient>
+    <radialGradient id="guide-glow">
+      <stop offset=".35" stop-color="#a6f2b8" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#a6f2b8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="guide-picture"><rect x="9" y="8" width="35" height="58" rx="3.5"/></clipPath>
+    <clipPath id="guide-back"><path d="M34 22C28 22.8 19.6 19 20 14.5V88.500C19.6 93 28 96.8 34 96z"/></clipPath>
+  </defs>
+  <g class="floater-flight">
+    <g transform="rotate(2 52 52)">
+      <path class="guide-back" transform="matrix(1 -.14 0 1 20 14.5)" d="M0 0H47Q50.5 0 50.5 3.5V70.5Q50.5 74 47 74H0z"/>
+      <path class="guide-ribbon" d="M57 88L62.5 87.200V99.500L59.6 97.4 57 100.300z"/>
+      <path fill="url(#guide-paper)" d="M33.5 23.500C28 23.8 21 20.5 21.5 16.600L68.5 10 81.5 16.800V22L34 28z"/>
+      <path class="guide-sheets" d="M25.5 19.200L72.7 12.500M29.5 21.300L77 14.6"/>
+      <path fill="url(#guide-spine)" d="M34 22C28 22.8 19.6 19 20 14.5V88.500C19.6 93 28 96.8 34 96z"/>
+      <path class="guide-bands" clip-path="url(#guide-back)" d="M34 33C28 33.8 19.6 30 20 25.5M34 36C28 36.8 19.6 33 20 28.5M34 82C28 82.8 19.6 79 20 74.5M34 85C28 85.8 19.6 82 20 77.5"/>
+      <g transform="matrix(1 -.14 0 1 34 22)">
+        <path class="guide-edge" transform="translate(-1.3 -1.4)" d="M0 0H47Q50.5 0 50.5 3.5V70.5Q50.5 74 47 74H0z"/>
+        <path fill="url(#guide-cloth)" d="M0 0H47Q50.5 0 50.5 3.5V70.5Q50.5 74 47 74H0z"/>
+        <path fill="url(#guide-hinge)" d="M0 0H7V74H0z"/>
+        <g clip-path="url(#guide-picture)">
+          <path fill="url(#guide-sky)" d="M9 8H44V66H9z"/>
+          <path class="guide-hill" d="M9 53C17 47 25 49 31 52S41 53 44 50V66H9z"/>
+          <path class="guide-plants" d="M26 62V45C26 35.5 31.5 40 31.5 32V21M16 62V37M38 62V42"/>
+          <path fill="url(#guide-grass)" d="M9 58C16 54 24 54 30 57S40 59 44 57V66H9z"/>
+          <g fill="url(#guide-glow)"><circle cx="31.5" cy="20" r="10"/><circle cx="16" cy="36" r="8.5"/><circle cx="38" cy="41" r="8"/></g>
+          <g fill="url(#guide-bud)"><circle cx="31.5" cy="20" r="5.3"/><circle cx="16" cy="36" r="4.5"/><circle cx="38" cy="41" r="4.2"/></g>
+        </g>
+        <rect class="guide-frame" x="9" y="8" width="35" height="58" rx="3.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

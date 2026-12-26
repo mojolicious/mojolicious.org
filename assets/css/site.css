@@ -525,32 +525,68 @@ html[data-bs-theme=dark] .seedling-glow { display: inline; }
   animation-delay: -3s;
   animation-duration: 9s;
 }
-.floater-pencil {
-  --groove: #8d857a;
-  --lead: #3a2412;
-  --metal: #efeae2;
-  --metal-low: #a59d92;
-  --rubber: #f2aaa2;
-  --rubber-low: #cf6f68;
-  --wood: #f6dfb8;
-  --wood-low: #d9ac6c;
-  width: 5.25rem;
+.floater-guide {
+  --back: #234f35;
+  --bud: #a6f2b8;
+  --bud-high: #d2fadb;
+  --bud-low: #7fd296;
+  --cloth: #4b8d58;
+  --cloth-high: #66a771;
+  --cloth-low: #2d6540;
+  --edge: #a3cf9b;
+  --grass: #6d9c45;
+  --grass-low: #4a7738;
+  --hill: #4b7a52;
+  --paper: #fffaf0;
+  --paper-low: #e0d3bb;
+  --plants: #55a873;
+  --ribbon: #dc6a5b;
+  --sheets: #d6c9b0;
+  --sky: #1d3163;
+  --sky-low: #4a6ea6;
+  margin-right: calc(var(--mojo-pad) + 0.75rem);
+  width: 4rem;
 }
-html[data-bs-theme=dark] .floater-pencil {
-  --groove: #5f594f;
-  --lead: #5c4a3c;
-  --metal: #bdb6ac;
-  --metal-low: #7a7369;
-  --rubber: #bf7d77;
-  --rubber-low: #964f4a;
-  --wood: #cdb086;
-  --wood-low: #a37c49;
+html[data-bs-theme=dark] .floater-guide {
+  --back: #22452b;
+  --bud: #a6f2b8;
+  --bud-high: #d2fadb;
+  --bud-low: #7fd296;
+  --cloth: #4a824e;
+  --cloth-high: #5c9460;
+  --cloth-low: #2e5a37;
+  --edge: #74a672;
+  --grass: #527a36;
+  --grass-low: #35562b;
+  --hill: #3d6240;
+  --paper: #d8ccb6;
+  --paper-low: #a3957d;
+  --plants: #4b9a66;
+  --ribbon: #b9574a;
+  --sheets: #ab9d85;
+  --sky: #17264c;
+  --sky-low: #3a588a;
 }
-.pencil-lead { fill: var(--lead); }
-.pencil-grooves {
-  fill: none;
-  stroke: var(--groove);
-  stroke-opacity: 0.6;
+.guide-back { fill: var(--back); }
+.guide-bands, .guide-frame, .guide-plants, .guide-sheets { fill: none; }
+.guide-bands {
+  stroke: var(--edge);
+  stroke-opacity: 0.8;
+}
+.guide-edge { fill: var(--edge); }
+.guide-frame {
+  stroke: var(--edge);
+  stroke-width: 1.2;
+}
+.guide-hill { fill: var(--hill); }
+.guide-plants {
+  stroke: var(--plants);
+  stroke-width: 3;
+}
+.guide-ribbon { fill: var(--ribbon); }
+.guide-sheets {
+  stroke: var(--sheets);
+  stroke-width: 0.8;
 }
 .floater-box {
   --edge: #f8e4c4;
@@ -1094,8 +1130,9 @@ html[data-bs-theme=light] .mojo-perldoc {
   .floater-tape, .floater-box {
     width: 5rem;
   }
-  .floater-pencil {
-    width: 4.125rem;
+  .floater-guide {
+    margin-right: calc(var(--mojo-pad) + 0.5rem);
+    width: 2.625rem;
   }
   .floater-seedling {
     margin-right: calc(var(--mojo-pad) + 0.75rem);
