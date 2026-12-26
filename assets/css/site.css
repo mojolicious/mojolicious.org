@@ -611,7 +611,7 @@ html[data-bs-theme=dark] .floater-guide {
 .tape-layer { fill: none; stroke: #dcd4c8; }
 .tape-core { fill: #cf9a58; }
 .tape-hole { fill: #7a5028; }
-.box-print { fill: #3a2412; }
+.box-print { fill: #6b4326; }
 .box-label { fill: #fff; }
 .box-shadow { fill-opacity: 0.16; }
 .box-edge {
@@ -629,7 +629,7 @@ html[data-bs-theme=dark] .floater-box {
   --top-low: #b1844f;
 }
 html[data-bs-theme=dark] .box-label { fill: #d9cdb9; }
-html[data-bs-theme=dark] .box-print { fill: #22140a; }
+html[data-bs-theme=dark] .box-print { fill: #432a15; }
 html[data-bs-theme=dark] .red { fill: #b9574a; }
 html[data-bs-theme=dark] .yellow { fill: #cda551; }
 html[data-bs-theme=dark] .green { fill: #8fa747; }
