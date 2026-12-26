@@ -248,6 +248,23 @@ html[data-bs-theme=dark] .birds {
 .birds > :last-child .wing {
   animation-duration: 2.3s;
 }
+/* The first one falls a few seconds after dark */
+.shooting-star {
+  animation: 71s linear infinite shoot;
+  background: linear-gradient(90deg, #fff, rgba(190, 212, 255, 0.55) 18%, rgba(190, 212, 255, 0));
+  border-radius: 1px;
+  display: none;
+  height: 1.5px;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  transform-origin: 0 50%;
+  width: clamp(40px, 7vw, 90px);
+}
+html[data-bs-theme=dark] .shooting-star {
+  display: block;
+}
 .balloon {
   pointer-events: none;
   position: absolute;
@@ -342,6 +359,15 @@ html[data-bs-theme=dark] .balloon-ropes {
 @keyframes migrate {
   from { transform: translate(-80px, 14px); }
   70%, to { transform: translate(calc(100vw + 10px), -22px); }
+}
+/* Twice per round in different places, for about a second each */
+@keyframes shoot {
+  0%, 6% { opacity: 0; transform: translate(84vw, 18px) rotate(-24deg) scaleX(0.1); }
+  6.4% { opacity: 0.9; transform: translate(84vw, 18px) rotate(-24deg) translateX(-78%) scaleX(1); }
+  7.4% { opacity: 0; transform: translate(84vw, 18px) rotate(-24deg) translateX(-280%) scaleX(0.6); }
+  7.5%, 58% { opacity: 0; transform: translate(47vw, 12px) rotate(-31deg) scaleX(0.1); }
+  58.3% { opacity: 0.75; transform: translate(47vw, 12px) rotate(-31deg) translateX(-56%) scaleX(0.8); }
+  59.2%, to { opacity: 0; transform: translate(47vw, 12px) rotate(-31deg) translateX(-210%) scaleX(0.4); }
 }
 @keyframes sway {
   from { rotate: -4deg; }
