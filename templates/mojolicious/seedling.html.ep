@@ -28,6 +28,7 @@
       <stop offset="1" stop-color="#a6f2b8" stop-opacity="0"/>
     </radialGradient>
   </defs>
+  %= include 'mojolicious/shadow', name => 'seedling', x => 52, y => 110, size => 28
   <g class="floater-flight">
     <g transform="rotate(-4 50 56)">
       <path fill="url(#pot-body)" d="M27.5 66L33 93C33.6 98.5 66.4 98.5 67 93L72.5 66z"/>

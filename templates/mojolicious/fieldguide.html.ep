@@ -40,6 +40,7 @@
     <clipPath id="guide-picture"><rect x="9" y="8" width="35" height="58" rx="3.5"/></clipPath>
     <clipPath id="guide-back"><path d="M34 22C28 22.8 19.6 19 20 14.5V88.500C19.6 93 28 96.8 34 96z"/></clipPath>
   </defs>
+  %= include 'mojolicious/shadow', name => 'guide', x => 55, y => 112, size => 38
   <g class="floater-flight">
     <g transform="rotate(-4 52 52)">
       <path class="guide-back" transform="matrix(1 -.14 0 1 20 14.5)" d="M0 0H47Q50.5 0 50.5 3.5V70.5Q50.5 74 47 74H0z"/>

@@ -13,6 +13,7 @@
       <stop offset="1" style="stop-color: var(--side-low)"/>
     </linearGradient>
   </defs>
+  %= include 'mojolicious/shadow', name => 'box', x => 61, y => 117.5, size => 50
   <g class="floater-flight"><g transform="rotate(-5 62 60)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
     <path fill="url(#box-top)" stroke="url(#box-top)" d="M10 44 40 22 114 28 90 48z"/>
     <path fill="url(#box-front)" stroke="url(#box-front)" d="M10 44 90 48 88.5 100 13 94z"/>

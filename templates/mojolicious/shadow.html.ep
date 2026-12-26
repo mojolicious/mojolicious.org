@@ -1,0 +1,6 @@
+<radialGradient id="<%= $name %>-shadow">
+  <stop stop-opacity=".9"/>
+  <stop offset=".45" stop-opacity=".5"/>
+  <stop offset="1" stop-opacity="0"/>
+</radialGradient>
+<ellipse class="floater-shadow" fill="url(#<%= $name %>-shadow)" cx="<%= $x %>" cy="<%= $y %>" rx="<%= $size %>" ry="<%= $size * 0.14 %>"/>

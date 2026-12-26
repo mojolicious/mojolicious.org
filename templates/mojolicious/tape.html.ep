@@ -1,4 +1,5 @@
 <svg class="floater floater-tape" viewBox="8 16 118 82" aria-hidden="true">
+  %= include 'mojolicious/shadow', name => 'tape', x => 62, y => 110, size => 42
   <g class="floater-flight"><g transform="rotate(-8 64 57)">
     <path class="red" d="M12 38A42 17 0 0 0 96 38v7.6A42 17 0 0 1 12 45.6z"/>
     <path class="yellow" d="M12 45.2A42 17 0 0 0 96 45.2v7.6A42 17 0 0 1 12 52.8z"/>

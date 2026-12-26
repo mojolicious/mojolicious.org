@@ -303,8 +303,8 @@ html[data-bs-theme=dark] .balloon-ropes {
   to { transform: translateX(9px); }
 }
 @keyframes flutter {
-  from { --flutter: 12; }
-  to { --flutter: -20; }
+  from { --flutter: 3; }
+  to { --flutter: -11; }
 }
 @keyframes sway {
   from { rotate: -4deg; }
@@ -433,11 +433,12 @@ html[data-bs-theme=dark] .balloon-ropes {
 }
 /* Browsers move transforms around as bitmaps, animating a number instead keeps the outline sharp */
 @property --flutter {
-  inherits: false;
+  inherits: true;
   initial-value: 0;
   syntax: '<number>';
 }
 .floater {
+  animation: 6s ease-in-out infinite alternate flutter;
   float: right;
   height: auto;
   margin: 0.4375rem var(--mojo-pad) 0 1rem;
@@ -463,9 +464,16 @@ html[data-bs-theme=dark] .balloon-ropes {
   .section > .floater ~ h2, .section > .floater ~ p { grid-column: 1; }
 }
 .floater-flight {
-  animation: 6s ease-in-out infinite alternate flutter;
   transform: translateY(calc(var(--flutter) * 1px));
 }
+/* Stays on the ground, the higher the icon the smaller and fainter it gets */
+.floater-shadow {
+  opacity: calc(0.18 + var(--flutter) * 0.006);
+  transform: translateY(calc(var(--flutter) * -0.12px)) scale(calc(0.9 + var(--flutter) * 0.015));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+html[data-bs-theme=dark] .floater-shadow { opacity: calc(0.62 + var(--flutter) * 0.018); }
 .floater-seedling {
   --bud: #51954a;
   --bud-high: #8cc97a;
@@ -498,7 +506,7 @@ html[data-bs-theme=dark] .floater-seedling {
   --soil: #4a3322;
   --soil-low: #2e1d10;
 }
-.floater-seedling .floater-flight {
+.floater-seedling {
   animation-delay: -5s;
   animation-duration: 8s;
 }
@@ -521,7 +529,7 @@ html[data-bs-theme=dark] .seedling-glow { display: inline; }
 .floater-tape {
   width: 5.75rem;
 }
-.floater-tape .floater-flight {
+.floater-tape {
   animation-delay: -3s;
   animation-duration: 9s;
 }
@@ -598,7 +606,7 @@ html[data-bs-theme=dark] .floater-guide {
   --top-low: #e2b77d;
   width: 6rem;
 }
-.floater-box .floater-flight {
+.floater-box {
   animation-delay: -5s;
   animation-duration: 8s;
 }
