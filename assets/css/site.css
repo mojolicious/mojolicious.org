@@ -209,10 +209,10 @@ html[data-bs-theme=dark] .meadow {
   stop-color: #ececec;
 }
 html[data-bs-theme=dark] .cloud-top {
-  stop-color: #dbe3f2;
+  stop-color: #8797b8;
 }
 html[data-bs-theme=dark] .cloud-bottom {
-  stop-color: #8f9dbb;
+  stop-color: #536489;
 }
 .scene-cloud {
   animation: drift 23s ease-in-out infinite alternate;
@@ -455,8 +455,42 @@ html[data-bs-theme=dark] .balloon-ropes {
   animation-delay: -3s;
   animation-duration: 9s;
 }
+.floater-pencil {
+  --groove: #8d857a;
+  --lead: #3a2412;
+  --metal: #efeae2;
+  --metal-low: #a59d92;
+  --rubber: #f2aaa2;
+  --rubber-low: #cf6f68;
+  --wood: #f6dfb8;
+  --wood-low: #d9ac6c;
+  width: 5.25rem;
+}
+html[data-bs-theme=dark] .floater-pencil {
+  --groove: #5f594f;
+  --lead: #5c4a3c;
+  --metal: #bdb6ac;
+  --metal-low: #7a7369;
+  --rubber: #bf7d77;
+  --rubber-low: #964f4a;
+  --wood: #cdb086;
+  --wood-low: #a37c49;
+}
+.pencil-lead { fill: var(--lead); }
+.pencil-grooves {
+  fill: none;
+  stroke: var(--groove);
+  stroke-opacity: 0.6;
+}
 .floater-box {
-  width: 5.75rem;
+  --edge: #f8e4c4;
+  --front: #e6bb82;
+  --front-low: #d3a062;
+  --side: #bd8a4d;
+  --side-low: #a87638;
+  --top: #f1d3a6;
+  --top-low: #e2b77d;
+  width: 6rem;
 }
 .floater-box .floater-flight {
   animation-delay: -5s;
@@ -471,12 +505,25 @@ html[data-bs-theme=dark] .balloon-ropes {
 .tape-layer { fill: none; stroke: #dcd4c8; }
 .tape-core { fill: #cf9a58; }
 .tape-hole { fill: #7a5028; }
-.cardboard-top { stop-color: #e3b77c; }
-.cardboard-bottom { stop-color: #cf9a58; }
-.cardboard-flap { fill: #edcb99; }
-.cardboard-ink, .butterfly-outline, .butterfly-body { fill: #3a2412; }
-.inside-top { stop-color: #8a5c2c; }
-.inside-bottom { stop-color: #5f3c19; }
+.box-print { fill: #3a2412; }
+.box-label { fill: #fff; }
+.box-shadow { fill-opacity: 0.16; }
+.box-edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.1;
+}
+html[data-bs-theme=dark] .floater-box {
+  --edge: #e0bd8e;
+  --front: #ba8c54;
+  --front-low: #9c6e3c;
+  --side: #7f562c;
+  --side-low: #6b4622;
+  --top: #cda370;
+  --top-low: #b1844f;
+}
+html[data-bs-theme=dark] .box-label { fill: #d9cdb9; }
+html[data-bs-theme=dark] .box-print { fill: #22140a; }
 html[data-bs-theme=dark] .red { fill: #b9574a; }
 html[data-bs-theme=dark] .yellow { fill: #cda551; }
 html[data-bs-theme=dark] .green { fill: #8fa747; }
@@ -486,34 +533,6 @@ html[data-bs-theme=dark] .tape-side { fill: #b9b0a4; }
 html[data-bs-theme=dark] .tape-layer { stroke: #a0978b; }
 html[data-bs-theme=dark] .tape-core { fill: #8a6236; }
 html[data-bs-theme=dark] .tape-hole { fill: #4a3018; }
-html[data-bs-theme=dark] .cardboard-top { stop-color: #b88a52; }
-html[data-bs-theme=dark] .cardboard-bottom { stop-color: #9a6c3a; }
-html[data-bs-theme=dark] .cardboard-flap { fill: #c79d68; }
-html[data-bs-theme=dark] .cardboard-ink { fill: #22140a; }
-html[data-bs-theme=dark] .inside-top { stop-color: #ffe2a6; }
-html[data-bs-theme=dark] .inside-bottom { stop-color: #e9a94f; }
-.butterfly-body path {
-  fill: none;
-  stroke: #3a2412;
-}
-html[data-bs-theme=dark] .butterfly-outline {
-  fill: var(--mojo-bg);
-}
-html[data-bs-theme=dark] .butterfly-body {
-  fill: #b8977a;
-}
-html[data-bs-theme=dark] .butterfly-body path {
-  stroke: #b8977a;
-}
-html[data-bs-theme=dark] .butterfly-spots {
-  fill: #dca640;
-}
-html[data-bs-theme=dark] .butterfly stop:first-child {
-  stop-color: #b53a2a;
-}
-html[data-bs-theme=dark] .butterfly stop:last-child {
-  stop-color: #d69a2e;
-}
 .card-box, .panel {
   border-radius: 0.5rem;
   overflow: hidden;
@@ -1004,6 +1023,9 @@ html[data-bs-theme=light] .mojo-perldoc {
   }
   .floater-tape, .floater-box {
     width: 5rem;
+  }
+  .floater-pencil {
+    width: 4.125rem;
   }
   .docs {
     grid-template-columns: 1fr;

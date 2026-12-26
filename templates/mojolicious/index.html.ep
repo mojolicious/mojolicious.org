@@ -169,7 +169,7 @@
   </section>
 
   <section class="section">
-    %= include 'mojolicious/butterfly'
+    %= include 'mojolicious/pencil'
     <h2>Documentation</h2>
     <p>Every version has its own guides and API reference, in the style of its ecosystem.</p>
     % my $github = 'https://github.com/mojolicious';
