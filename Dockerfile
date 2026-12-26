@@ -1,6 +1,7 @@
 FROM perl:latest
 WORKDIR /opt/mojo
 
+COPY examples/ examples/
 COPY lib/ lib/
 COPY public/ public/
 COPY templates/ templates/

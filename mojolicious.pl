@@ -14,6 +14,18 @@ hook before_dispatch => sub ($c) {
   $c->redirect_to($c->req->url->to_abs->host("$1mojolicious.org"));
 };
 
+# Redirect "mojojs.org" to the JavaScript version
+hook before_dispatch => sub ($c) {
+  return unless ($c->req->url->base->host // '') =~ /(?:^|\.)mojojs\.org$/;
+  $c->res->code(301);
+  my $path = $c->req->url->path->to_route;
+  my $docs = 'https://mojolicious.github.io/mojo.js';
+  return $c->redirect_to("$docs/$1")   if $path =~ m!^/docs/([\w-]+)\.md$! && $1 ne 'README';
+  return $c->redirect_to("$docs/")     if $path =~ m!^/docs(?:/|$)!;
+  return $c->redirect_to("$docs/api/") if $path =~ m!^/(?:api|static/reference)(?:/|$)!;
+  $c->redirect_to('https://mojolicious.org/#javascript');
+};
+
 # Redirect old documentation links to "docs.mojolicious.org"
 any '/perldoc/:module' => {module => 'Mojolicious/Guides'} => [module => qr/[^.]+/] => sub ($c) {
   my $module = $c->param('module');
@@ -37,9 +49,6 @@ get '/' => sub ($c) {
     # Shortcut for "conduct.mojolicious.org"
     return $c->redirect_to('https://mojolicious.org/perldoc/Mojolicious/Guides/Contributing#CODE-OF-CONDUCT')
       if $host =~ /^conduct\./;
-
-    # Shortcut for "mojojs.org"
-    return $c->redirect_to('https://github.com/mojolicious/mojo.js') if $host =~ /mojojs.org$/;
 
     # Shortcut for "kraih.com"
     return $c->redirect_to('https://github.com/kraih') if $host =~ /kraih.com$/;

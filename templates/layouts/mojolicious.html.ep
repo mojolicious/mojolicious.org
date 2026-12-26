@@ -1,20 +1,27 @@
-<!doctype html><html>
+<!doctype html>
+<html lang="en" data-bs-theme="light" data-lang="perl">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title || 'Mojolicious - Real-time web framework' %></title>
+    <script>
+      // Applied before anything is rendered to avoid a flash
+      {
+        const root = document.documentElement;
+        const [, theme] = document.cookie.match(/\bmojo_theme=(dark|light)\b/) ?? [];
+        root.dataset.bsTheme = theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const [, lang] = location.hash.match(/^#(perl|javascript|python)$/)
+          ?? document.cookie.match(/\bmojo_lang=(perl|javascript|python)\b/) ?? [];
+        root.dataset.lang = lang ?? 'perl';
+      }
+    </script>
+    %= asset_tag 'mojolicious.css'
+    %= asset_tag 'mojolicious.js', type => 'module'
     <link rel="apple-touch-icon" href="/mojolicious/touch-icon.png">
     <link rel="apple-touch-icon" sizes="152x152" href="/mojolicious/touch-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="167x167" href="/mojolicious/touch-icon-167x167.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/mojolicious/touch-icon-180x180.png">
-    <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="Mojolicious" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><%= title || 'Mojolicious - Perl real-time web framework' %></title>
-    %= javascript '/mojolicious/jquery/jquery.js'
-    %= javascript '/mojolicious/highlight.js/highlight.min.js'
-    %= stylesheet '/mojolicious/highlight.js/highlight-mojo-light.css'
-    <script>hljs.initHighlightingOnLoad();</script>
-    %= javascript '/mojolicious/bootstrap/bootstrap.js'
-    %= stylesheet '/mojolicious/bootstrap/bootstrap.css'
-    %= stylesheet '/mojolicious/fontawesome/fontawesome.css'
-    %= stylesheet '/app.css?v=3'
+    <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="Mojolicious">
     %= content 'header'
   </head>
   <body><%= content %></body>

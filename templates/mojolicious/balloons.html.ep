@@ -1,0 +1,53 @@
+% # The leader comes first, it also brings the shapes everyone else in the race uses
+% my @balloons = (
+%   ['leader', '#fbda61', '#f76b1c', '#f88e32', '#dfa447', '#b9441c'],
+%   ['second', '#cdb4ec', '#7a55b3', '#9273c6', '#a68bd6', '#533390'],
+%   ['third',  '#f7ab97', '#c9463f', '#d9685b', '#d98273', '#942b34'],
+% );
+% for my $balloon (@balloons) {
+  % my ($name, $top, $bottom, $skirt, $night_top, $night_bottom) = @$balloon;
+<div class="balloon balloon-<%= $name %>">
+  <svg viewBox="0 0 94 109" width="94" height="109" aria-hidden="true">
+    <defs>
+      <linearGradient id="silk-<%= $name %>" x1="56.9" y1="-5.1" x2="44.7" y2="78.1" gradientUnits="userSpaceOnUse">
+        <stop stop-color="<%= $top %>"/>
+        <stop offset="1" stop-color="<%= $bottom %>"/>
+      </linearGradient>
+      <linearGradient id="night-<%= $name %>" x1="56.9" y1="-5.1" x2="44.7" y2="78.1" gradientUnits="userSpaceOnUse">
+        <stop stop-color="<%= $night_top %>"/>
+        <stop offset="1" stop-color="<%= $night_bottom %>"/>
+      </linearGradient>
+    % if ($name eq 'leader') {
+      <radialGradient id="balloon-gloss" cx="56.5" cy="8.1" r="36.7" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#fff" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="balloon-burner" cx="43" cy="80" r="42" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffe2a6" stop-opacity=".8"/>
+        <stop offset=".3" stop-color="#ffc878" stop-opacity=".42"/>
+        <stop offset=".65" stop-color="#ffb060" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#ffa050" stop-opacity="0"/>
+      </radialGradient>
+      <path id="balloon-envelope" d="M22.84 47.99C24.7 51.37 27.16 54.97 29.42 58.58C31.68 62.18 35.25 68.39 37.31 72.41C39.57 76.83 38.83 78.09 38.83 78.09L47.46 78.09C47.46 78.09 58.56 68.04 61.11 65.78C63.66 63.53 69.42 58.8 72.79 55.71C76.15 52.63 78.69 49.66 81.27 45.85C84.87 40.55 85.73 36.37 85.73 31.1C85.73 25.83 83.16 19.42 78.46 14.14C72.88 7.87 64.86 3.09 55.19 1.48C37.4 -1.48 25.65 8.35 22.19 14.14C20.49 16.98 18.87 21.71 18.21 25.82C17.52 30.09 17.83 33.72 18.48 36.18C19.75 41.02 20.61 43.94 22.84 47.99Z"/>
+      <path id="balloon-stripes" fill-rule="evenodd" d="M27.76 48.83C29.15 52.12 31.01 55.62 32.71 59.13C34.41 62.65 37.08 68.7 38.61 72.63C40.29 76.95 39.65 78.23 39.65 78.23L46.6 77.95C46.6 77.95 55.88 67.59 58.01 65.26C60.14 62.93 64.93 58.04 67.74 54.86C70.56 51.68 72.69 48.64 74.9 44.77C77.98 39.38 78.81 35.2 78.98 29.96C79.16 24.71 77.29 18.42 73.68 13.33C69.39 7.28 63.08 2.79 55.35 1.51C41.12 -0.85 31.33 9.31 28.35 15.18C26.89 18.06 25.43 22.82 24.76 26.92C24.06 31.19 24.2 34.79 24.64 37.22C25.5 42 26.1 44.87 27.76 48.83ZM35.63 50.16C36.26 53.32 37.17 56.67 37.98 60.03C38.79 63.39 40.02 69.2 40.7 72.98C41.44 77.14 40.97 78.45 40.97 78.45L45.23 77.71C45.23 77.71 51.58 66.86 53.04 64.42C54.49 61.98 57.74 56.82 59.67 53.5C61.6 50.17 63.11 47.02 64.71 43.05C66.94 37.51 67.73 33.33 68.18 28.13C68.63 22.93 67.9 16.84 66.03 12.04C63.81 6.34 60.25 2.31 55.61 1.55C47.06 0.15 40.41 10.85 38.21 16.85C37.13 19.79 35.92 24.6 35.24 28.7C34.53 32.96 34.38 36.51 34.49 38.89C34.7 43.55 34.88 46.35 35.63 50.16ZM43.26 51.45C43.16 54.49 43.14 57.68 43.09 60.89C43.03 64.1 42.87 69.68 42.72 73.32C42.56 77.33 42.24 78.67 42.24 78.67L43.91 77.49C43.91 77.49 47.42 66.16 48.22 63.6C49.02 61.05 50.78 55.64 51.85 52.17C52.92 48.7 53.82 45.45 54.84 41.38C56.26 35.71 56.99 31.51 57.71 26.36C58.43 21.21 58.81 15.3 58.62 10.78C58.4 5.42 57.5 1.84 55.86 1.59C52.82 1.13 49.21 12.34 47.76 18.46C47.04 21.47 46.08 26.32 45.39 30.41C44.68 34.68 44.24 38.18 44.03 40.5C43.62 45.06 43.38 47.79 43.26 51.45Z"/>
+      <path id="balloon-shine" d="M37.55 48.89C47.18 51.54 55.82 54.87 69.09 51.05C82.36 47.23 84.92 38.73 85.6 32.08C86.82 20.26 74.12 4.65 56.33 1.69C38.53 -1.27 27.05 4.92 19.88 19.16C16.68 25.52 17.97 31.5 19.81 39.39C20.44 42.1 27.93 46.24 37.55 48.89Z"/>
+    % }
+    </defs>
+    <g transform="translate(-2.8 5.1)">
+      <path class="balloon-ropes" d="m39.6 81-1 7M46 81.5l-1.1 7.5"/>
+      <path fill="#8b572a" d="M36.84 93.28C37.62 94.35 43.14 95.35 44.38 94.72C45.62 94.09 45.65 88.51 45.65 88.51L37.56 87.28C37.56 87.28 36.05 92.2 36.84 93.28Z"/>
+      <use href="#balloon-envelope" fill="url(#silk-<%= $name %>)"/>
+      <use href="#balloon-stripes" fill="#fff" fill-opacity=".3"/>
+      <use href="#balloon-shine" fill="url(#balloon-gloss)"/>
+      <path fill="<%= $skirt %>" d="M38.81 79.79C38.81 79.79 40.99 80.89 43.1 81.23C45.21 81.58 47.58 81.23 47.58 81.23L50.48 75.34C50.48 75.34 46.91 75.11 43.61 74.36C40.3 73.6 37.27 72.28 37.27 72.28L38.81 79.79Z"/>
+      <g class="scene-night">
+        <use href="#balloon-envelope" fill="url(#night-<%= $name %>)"/>
+        <use href="#balloon-stripes" fill="#fff" fill-opacity=".2"/>
+        <use href="#balloon-shine" fill="url(#balloon-gloss)"/>
+        <use class="balloon-burner" href="#balloon-envelope" fill="url(#balloon-burner)"/>
+        <path class="balloon-burner" fill="#ffd894" fill-opacity=".75" d="M38.81 79.79C38.81 79.79 40.99 80.89 43.1 81.23C45.21 81.58 47.58 81.23 47.58 81.23L50.48 75.34C50.48 75.34 46.91 75.11 43.61 74.36C40.3 73.6 37.27 72.28 37.27 72.28L38.81 79.79Z"/>
+      </g>
+    </g>
+  </svg>
+</div>
+% }
