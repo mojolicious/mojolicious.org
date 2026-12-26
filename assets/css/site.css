@@ -482,6 +482,7 @@ html[data-bs-theme=dark] .balloon-ropes {
   line-height: 1.1;
   margin-bottom: 1.25rem;
   max-width: 20em;
+  word-spacing: 0.05em;
 }
 .lead {
   color: var(--mojo-muted);

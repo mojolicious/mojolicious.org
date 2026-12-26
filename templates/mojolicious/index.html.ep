@@ -38,7 +38,8 @@
 <main class="column">
   <div class="intro">
     <h1>
-      %= fortune =~ tr/'/’/r
+      % # Little words stay with the next one, a line should not end with them
+      %= fortune =~ tr/'/’/r =~ s/\b(an?|for|in|my|of|the|to) /$1\x{a0}/gr
     </h1>
     <p class="lead">
       Mojolicious is a family of <span class="text-nowrap">real-time</span> web frameworks for Perl, JavaScript and
