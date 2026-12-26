@@ -221,6 +221,33 @@ html[data-bs-theme=dark] .cloud-bottom {
   animation-direction: alternate-reverse;
   animation-duration: 31s;
 }
+/* Far away behind the clouds, and asleep at night */
+.birds {
+  animation: 105s linear -34s infinite migrate;
+  fill: #7f9bad;
+  overflow: visible;
+  position: absolute;
+  top: 42%;
+  transform: translateX(60vw);
+  transition: opacity 0.8s;
+}
+html[data-bs-theme=dark] .birds {
+  opacity: 0;
+}
+.wing {
+  animation: 5.3s ease-in-out infinite flap;
+}
+.birds > :nth-child(2) .wing {
+  animation-delay: -1.9s;
+  animation-duration: 6.1s;
+}
+.birds > :nth-child(3) .wing {
+  animation-delay: -4.2s;
+  animation-duration: 5.7s;
+}
+.birds > :last-child .wing {
+  animation-duration: 2.3s;
+}
 .balloon {
   pointer-events: none;
   position: absolute;
@@ -302,9 +329,19 @@ html[data-bs-theme=dark] .balloon-ropes {
   from { transform: translateX(-5px); }
   to { transform: translateX(9px); }
 }
+/* A few beats, then a long glide */
+@keyframes flap {
+  0%, 36%, 100% { transform: none; }
+  6%, 18%, 30% { transform: rotate(42deg); }
+  12%, 24% { transform: rotate(-16deg); }
+}
 @keyframes flutter {
   from { --flutter: 3; }
   to { --flutter: -11; }
+}
+@keyframes migrate {
+  from { transform: translate(-80px, 14px); }
+  87%, to { transform: translate(calc(100vw + 10px), -22px); }
 }
 @keyframes sway {
   from { rotate: -4deg; }

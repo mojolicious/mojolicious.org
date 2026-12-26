@@ -26,6 +26,7 @@
   </div>
 % end
 <div class="sky">
+  %= include 'mojolicious/birds'
   %= include 'mojolicious/scene'
   <div class="meadow"></div>
   %= include 'mojolicious/balloons'

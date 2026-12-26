@@ -1,0 +1,12 @@
+% # The last one is a little smaller, and has to work harder to keep up
+% my @birds = ([62, 13, 1], [47, 7, 0.85], [40, 19, 0.9], [8, 15, 0.65]);
+% my $wing = 'M-.3 1C1-1.7 4-3 7.4-1.9 4.5-1.7 2.3-.2.4 2.2Q0 2.5-.3 2.2z';
+<svg class="birds" viewBox="0 0 72 26" width="72" height="26" aria-hidden="true">
+  % for my $bird (@birds) {
+    % my ($x, $y, $size) = @$bird;
+  <g transform="translate(<%= $x %> <%= $y %>) scale(<%= $size %>)">
+    <path class="wing" d="<%= $wing %>"/>
+    <g transform="scale(-1 1)"><path class="wing" d="<%= $wing %>"/></g>
+  </g>
+  % }
+</svg>
