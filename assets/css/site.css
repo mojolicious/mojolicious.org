@@ -282,7 +282,7 @@ html[data-bs-theme=dark] .shooting-star {
   overflow: visible;
   transform-origin: 50% 20%;
 }
-/* The rest of the race is further away, and needs a wide sky */
+/* The rest of the race is further away, and needs more sky than a phone has */
 .balloon-second, .balloon-third {
   display: none;
 }
@@ -317,9 +317,20 @@ html[data-bs-theme=dark] .shooting-star {
     right: 12%;
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 640px) {
   .balloon-second, .balloon-third {
     display: block;
+  }
+}
+/* On a small tablet they have to make room for the cloud on the left */
+@media (min-width: 640px) and (max-width: 899.98px) {
+  .balloon-second {
+    bottom: calc(100px * var(--meadow) + 3.25rem);
+    left: 31%;
+  }
+  .balloon-third {
+    left: 9%;
+    top: 50%;
   }
 }
 .balloon-ropes {
