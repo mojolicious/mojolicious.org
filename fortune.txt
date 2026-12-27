@@ -1,6 +1,7 @@
 100% Egyptian Cotton WebSockets
 11,907 commits closer to perfection
 9 out of 10 penguins recommend Mojolicious
+9 out of 10 robots recommend Mojolicious
 Do not taunt happy fun web framework
 Every deploy, a Moment of Joy
 Fun is job 1

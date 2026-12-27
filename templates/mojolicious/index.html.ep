@@ -92,7 +92,8 @@
       <a class="lang lang-perl" href="https://docs.mojolicious.org/Mojolicious/Guides/Growing#Differences">grow it</a>
       <a class="lang lang-javascript" href="https://mojolicious.github.io/mojo.js/Growing">grow it</a>
       <a class="lang lang-python" href="https://mojolicious.github.io/mojo.py/Growing.html">grow it</a>
-      into a Model-View-Controller application.
+      into a Model-View-Controller application. And we want code to be a pleasure to read, no matter who, or what, wrote
+      it.
     </p>
     <div class="panel">
       %= include 'langtabs'
@@ -132,7 +133,10 @@
         </div>
         <div class="row-axis">
           <dt>Testing</dt>
-          <dd>A testing framework that speaks HTTP, WebSocket, JSON and CSS selectors.</dd>
+          <dd>
+            A testing framework that speaks HTTP, WebSocket, JSON and CSS selectors. So you, or your agent, can check that
+            everything really works.
+          </dd>
         </div>
         <div class="row-axis">
           <dt>Templates</dt>
@@ -167,6 +171,13 @@
             <a href="https://www.npmjs.com/package/@mojojs/dom">@mojojs/dom</a> and
             <a href="https://www.npmjs.com/package/@mojojs/pg">@mojojs/pg</a> work in any Node.js application.</dd>
           <dd class="lang lang-python">Plays nice with the tools you already use, from type checkers to ASGI servers.</dd>
+        </div>
+        <div class="row-axis lang lang-perl">
+          <dt>AI agents</dt>
+          <dd>
+            With our <a href="https://metacpan.org/pod/MCP">MCP SDK</a>, your application can offer tools, prompts and
+            resources to AI agents. All it takes is one more route.
+          </dd>
         </div>
       </dl>
     </div>
