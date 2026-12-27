@@ -594,69 +594,50 @@ html[data-bs-theme=dark] .seedling-glow { display: inline; }
   animation-delay: -3s;
   animation-duration: 9s;
 }
-.floater-guide {
-  --back: #234f35;
+.floater-magazine {
   --bud: #a6f2b8;
-  --bud-high: #d2fadb;
-  --bud-low: #7fd296;
-  --cloth: #4b8d58;
-  --cloth-high: #66a771;
-  --cloth-low: #2d6540;
-  --edge: #a3cf9b;
+  --bud-high: #dcfce3;
+  --bud-low: #74cc8d;
   --grass: #6d9c45;
   --grass-low: #4a7738;
   --hill: #4b7a52;
+  --ink: #fffaf0;
   --paper: #fffaf0;
-  --paper-low: #e0d3bb;
-  --plants: #55a873;
-  --ribbon: #dc6a5b;
-  --sheets: #d6c9b0;
-  --sky: #1d3163;
-  --sky-low: #4a6ea6;
+  --paper-low: #d6c9b0;
+  --plants: #35804f;
+  --sky: #e4654c;
+  --sky-low: #f7b65c;
   margin-right: calc(var(--mojo-pad) + 0.75rem);
   width: 4rem;
 }
-html[data-bs-theme=dark] .floater-guide {
-  --back: #22452b;
-  --bud: #a6f2b8;
+html[data-bs-theme=dark] .floater-magazine {
   --bud-high: #d2fadb;
   --bud-low: #7fd296;
-  --cloth: #4a824e;
-  --cloth-high: #5c9460;
-  --cloth-low: #2e5a37;
-  --edge: #74a672;
   --grass: #527a36;
   --grass-low: #35562b;
   --hill: #3d6240;
+  --ink: #f0e7d4;
   --paper: #d8ccb6;
   --paper-low: #a3957d;
-  --plants: #4b9a66;
-  --ribbon: #b9574a;
-  --sheets: #ab9d85;
-  --sky: #17264c;
-  --sky-low: #3a588a;
+  --plants: #2f6e47;
+  --sky: #bd513e;
+  --sky-low: #d6984e;
 }
-.guide-back { fill: var(--back); }
-.guide-bands, .guide-frame, .guide-plants, .guide-sheets { fill: none; }
-.guide-bands {
-  stroke: var(--edge);
-  stroke-opacity: 0.8;
-}
-.guide-edge { fill: var(--edge); }
-.guide-frame {
-  stroke: var(--edge);
-  stroke-width: 1.2;
-}
-.guide-hill { fill: var(--hill); }
-.guide-plants {
+.magazine-back { fill: var(--paper-low); }
+.magazine-hill { fill: var(--hill); }
+.magazine-pages { fill: var(--paper); }
+.magazine-plants, .magazine-print { fill: none; }
+.magazine-plants {
   stroke: var(--plants);
-  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6;
 }
-.guide-ribbon { fill: var(--ribbon); }
-.guide-sheets {
-  stroke: var(--sheets);
-  stroke-width: 0.8;
+.magazine-print {
+  stroke: var(--paper-low);
+  stroke-width: 0.6;
 }
+.magazine-title { fill: var(--ink); }
 .floater-box {
   --edge: #f8e4c4;
   --front: #e6bb82;
@@ -1220,7 +1201,7 @@ html[data-bs-theme=light] .mojo-perldoc {
   .floater-tape, .floater-box {
     width: 5rem;
   }
-  .floater-guide {
+  .floater-magazine {
     margin-right: calc(var(--mojo-pad) + 0.5rem);
     width: 2.625rem;
   }
