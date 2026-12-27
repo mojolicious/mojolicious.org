@@ -20,18 +20,6 @@
             <a class="dropdown-item" href="https://mojolicious.github.io/mojo.py/">Python <small>mojo.py</small></a>
           </div>
         </li>
-        % if (stash 'guides') {
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Guides
-            </a>
-            <div class="dropdown-menu">
-              % for my $guide (qw(Tutorial Routing Rendering Growing Testing Cookbook FAQ Contributing)) {
-                <a class="dropdown-item" href="https://docs.mojolicious.org/Mojolicious/Guides/<%= $guide %>"><%= $guide %></a>
-              % }
-            </div>
-          </li>
-        % }
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Community

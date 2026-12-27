@@ -1073,55 +1073,141 @@ html[data-bs-theme=light] .mojo-perldoc {
   gap: 1.5rem;
   margin-left: auto;
 }
-.mojo-sidebar {
+.mojo-sidebar, .mojo-outline {
   border-bottom: 1px solid var(--mojo-border);
   font-size: 0.84375rem;
   line-height: 1.4;
-  padding: 1rem var(--mojo-pad);
 }
-.mojo-sidebar a {
+.mojo-scroll {
+  overflow-wrap: break-word;
+  padding: 0 var(--mojo-pad) 1rem;
+}
+.mojo-scroll ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mojo-scroll a {
   color: var(--mojo-muted);
   display: block;
   padding: 0.1875rem 0;
   text-decoration: none;
 }
-.mojo-sidebar b {
+.mojo-scroll b {
   color: inherit;
   font-weight: 600;
 }
-.mojo-sidebar :is(a:hover, .active) {
+.mojo-scroll :is(a:hover, .active, [aria-current]) {
   color: var(--mojo-strong);
 }
-.mojo-sidebar ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.mojo-sidebar > ul {
-  max-height: 14rem;
-  overflow: auto;
-}
-.mojo-sidebar li li a {
+.mojo-sidebar nav li a, .mojo-outline li li a {
   border-left: 1px solid var(--mojo-border);
   padding-left: 0.875rem;
 }
-.mojo-sidebar li li a.active {
+.mojo-sidebar nav a[aria-current], .mojo-outline li li a.active {
   border-left-color: var(--mojo-accent);
   box-shadow: inset 1px 0 var(--mojo-accent);
 }
+.mojo-sidebar summary, .mojo-fold, .mojo-outline-title {
+  color: var(--mojo-strong);
+  font-weight: 600;
+}
+.mojo-sidebar summary, .mojo-fold {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.mojo-sidebar summary {
+  padding: 0.3125rem 0;
+}
+.mojo-sidebar summary::-webkit-details-marker {
+  display: none;
+}
+.mojo-sidebar summary:focus-visible {
+  border-radius: .25rem;
+  outline: 2px solid #388bfd;
+}
+.mojo-sidebar details[open] {
+  padding-bottom: 0.5rem;
+}
+.mojo-sidebar summary::after, .mojo-fold::after {
+  border: solid var(--mojo-muted);
+  border-width: 0 1.5px 1.5px 0;
+  content: '';
+  flex: none;
+  height: 0.4rem;
+  margin: 0 0.25rem;
+  rotate: -45deg;
+  transition: rotate 0.15s;
+  width: 0.4rem;
+}
+.mojo-sidebar details[open] > summary::after, .mojo-fold:not(.collapsed)::after {
+  rotate: 45deg;
+}
+.mojo-fold {
+  background: none;
+  border: 0;
+  padding: 0.75rem var(--mojo-pad);
+  width: 100%;
+}
+.mojo-outline-title {
+  padding-bottom: 0.375rem;
+}
+.mojo-search {
+  padding-bottom: 0.75rem;
+}
+.mojo-search input {
+  background-color: var(--mojo-card);
+  border: 1px solid var(--mojo-border);
+  border-radius: 0.375rem;
+  color: var(--mojo-text);
+  font-size: 0.875rem;
+  padding: 0.3125rem 0.625rem;
+  width: 100%;
+}
+.mojo-search input::placeholder {
+  color: var(--mojo-muted);
+}
+.mojo-search input:focus-visible {
+  outline: 2px solid #388bfd;
+  outline-offset: -1px;
+}
+.mojo-search :is([role=status], ul):not(:empty) {
+  color: var(--mojo-muted);
+  padding-top: 0.75rem;
+}
+.mojo-search li a {
+  color: var(--mojo-strong);
+  padding: 0.3125rem 0;
+}
+.mojo-search li a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--mojo-accent);
+  text-underline-offset: 0.2em;
+}
+.mojo-search small {
+  color: var(--mojo-muted);
+  display: block;
+  font-size: 0.75rem;
+}
+.mojo-search.searching ~ * {
+  display: none;
+}
 .mojo-version {
   color: var(--mojo-muted);
-  padding-bottom: 0.5rem;
+  padding-top: 0.5rem;
 }
 .mojo-main {
   max-width: 54rem;
   min-width: 0;
   padding: 0 var(--mojo-pad);
 }
+/* Lists are folded until there is enough room for them */
 @media (min-width: 768px) {
   .mojo-layout {
     display: grid;
-    grid-template-columns: 15.5rem minmax(0, 1fr);
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
   .mojo-main {
     padding: 0 3rem;
@@ -1129,11 +1215,45 @@ html[data-bs-theme=light] .mojo-perldoc {
   .mojo-sidebar {
     border-bottom: 0;
     border-right: 1px solid var(--mojo-border);
-    padding-right: 0;
+    grid-row: 1 / span 2;
   }
-  .mojo-sidebar > ul {
+  .mojo-sidebar .mojo-scroll {
     max-height: 100vh;
-    padding: 0.75rem 0.75rem 2rem 0;
+    overflow: auto;
+    padding-bottom: 2rem;
+    position: sticky;
+    scroll-padding-top: 4rem;
+    top: 0;
+  }
+  .mojo-search {
+    background-color: var(--mojo-bg);
+    padding-top: 1rem;
+    position: sticky;
+    top: 0;
+  }
+  .mojo-outline :is(.mojo-fold, .mojo-scroll) {
+    padding-inline: 3rem;
+  }
+}
+@media (min-width: 1200px) {
+  .mojo-layout {
+    grid-template-columns: 16.5rem minmax(0, 1fr) 16rem;
+    grid-template-rows: auto;
+  }
+  .mojo-sidebar, .mojo-main, .mojo-outline {
+    grid-row: 1;
+  }
+  .mojo-main {
+    grid-column: 2;
+  }
+  .mojo-outline {
+    border-bottom: 0;
+    grid-column: 3;
+  }
+  .mojo-outline .mojo-scroll {
+    max-height: 100vh;
+    overflow: auto;
+    padding: 1rem var(--mojo-pad) 2rem 0;
     position: sticky;
     top: 0;
   }

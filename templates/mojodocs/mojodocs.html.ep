@@ -1,26 +1,62 @@
 % layout 'mojolicious', title => $title;
 <a id="toc"></a>
 <header>
-  %= include 'menubar', container => 'container-fluid px-3', guides => 1
+  %= include 'menubar', container => 'container-fluid px-3'
 </header>
 <div class="mojo-layout">
   <aside class="mojo-sidebar">
-    <div class="mojo-version">v<%= $Mojolicious::VERSION %></div>
-    <ul>
-      % for my $part (@$parts) {
-        <li>
-          % my ($text, $target) = splice(@$part, 0,2);
-          <a href="<%= $target %>"><b><%= $text %></b></a>
-          % if (@$part) {
+    <button class="mojo-fold d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mojo-pages"
+      aria-controls="mojo-pages" aria-expanded="false">Pages and search</button>
+    <div id="mojo-pages" class="mojo-scroll collapse d-md-block">
+      <form class="mojo-search" role="search" data-index="<%= url_for 'search' %>">
+        <input type="search" placeholder="Search" aria-label="Search modules, methods and sections" autocomplete="off"
+          spellcheck="false">
+        <div role="status"></div>
+        <ul></ul>
+      </form>
+      <nav aria-label="Documentation">
+        % my $current = $module =~ s!/!::!gr;
+        % for my $group (@$perldoc_nav) {
+          % my $is_open = $group->{title} eq 'Guides' || grep { $_->{module} eq $current } @{$group->{pages}};
+          <details<%= ' open' if $is_open %>>
+            <summary><%= $group->{title} %></summary>
             <ul>
-              % while (@$part) {
-                <li><%= link_to splice(@$part, 0, 2) %></li>
+              % for my $page (@{$group->{pages}}) {
+                % my @attrs = $page->{module} eq $current ? ('aria-current' => 'page') : ();
+                <li>
+                  %= link_to url_for(module => $page->{module} =~ s!::!/!gr) => (title => $page->{module}, @attrs) => begin
+                    <%== $page->{label} =~ s/::/::<wbr>/gr =%>
+                  % end
+                </li>
               % }
             </ul>
-          % }
-        </li>
-      % }
-    </ul>
+          </details>
+        % }
+      </nav>
+      <div class="mojo-version">v<%= $Mojolicious::VERSION %></div>
+    </div>
+  </aside>
+  <aside class="mojo-outline">
+    <button class="mojo-fold d-xl-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mojo-sections"
+      aria-controls="mojo-sections" aria-expanded="false">On this page</button>
+    <nav id="mojo-sections" class="mojo-scroll collapse d-xl-block" aria-label="On this page">
+      <div class="mojo-outline-title d-none d-xl-block">On this page</div>
+      <ul>
+        % for my $part (@$parts) {
+          <li>
+            % my ($text, $target) = splice(@$part, 0,2);
+            <a href="<%= $target %>"><b><%= $text %></b></a>
+            % if (@$part) {
+              <ul>
+                % while (@$part) {
+                  <li><%= link_to splice(@$part, 0, 2) %></li>
+                % }
+              </ul>
+            % }
+          </li>
+        % }
+      </ul>
+    </nav>
   </aside>
   <main class="mojo-main">
     <div class="mojo-docinfo">

@@ -185,8 +185,20 @@ if (balloons.length > 0 && !matchMedia('(prefers-reduced-motion: reduce)').match
   });
 }
 
-// Highlight the current section in the perldoc sidebar
-const links = [...document.querySelectorAll('.mojo-sidebar ul a[href^="#"]')];
+// Only scrolls the list and never the page
+function reveal(link) {
+  const list = link.closest('.mojo-scroll');
+  const {top, bottom} = link.getBoundingClientRect();
+  const box = list.getBoundingClientRect();
+  if (top < box.top || bottom > box.bottom) list.scrollTop += top - box.top - list.clientHeight / 2;
+}
+
+// Show where we are in the perldoc sidebar
+const page = document.querySelector('.mojo-sidebar [aria-current]');
+if (page !== null) reveal(page);
+
+// Highlight the current section in the perldoc outline
+const links = [...document.querySelectorAll('.mojo-outline a[href^="#"]')];
 if (links.length > 0) {
   const sections = links
     .map(link => ({link, target: document.getElementById(link.getAttribute('href').slice(1))}))
@@ -195,12 +207,97 @@ if (links.length > 0) {
 
   let current;
   const update = () => {
-    const section = sections.find(section => section.target.getBoundingClientRect().top <= 63);
+    const section = sections.find(section => section.target.getBoundingClientRect().top <= 63) ?? sections.at(-1);
     if (section === undefined || section === current) return;
     current?.link.classList.remove('active');
     section.link.classList.add('active');
+    reveal(section.link);
     current = section;
   };
   window.addEventListener('scroll', update, {passive: true});
   update();
+}
+
+// Search perldoc pages and headings, the index is only loaded when somebody is about to use it
+const search = document.querySelector('.mojo-search');
+if (search !== null) {
+  const input = search.querySelector('input');
+  const status = search.querySelector('[role=status]');
+  const results = search.querySelector('ul');
+  const base = new URL(search.dataset.index, location.href);
+  let entries = null;
+  let failed = false;
+  let loading = false;
+
+  const rank = (text, term) => (text === term ? 0 : text.startsWith(term) ? 1 : text.includes(term) ? 2 : 3);
+
+  const find = terms => {
+    const last = terms.at(-1);
+    return entries
+      .filter(({haystack, name}) => name.includes(last) && terms.every(term => haystack.includes(term)))
+      .map(entry => ({entry, score: Math.min(rank(entry.name, last), rank(entry.short, last))}))
+      .sort((a, b) => a.score - b.score || a.entry.isHeading - b.entry.isHeading)
+      .slice(0, 50)
+      .map(({entry}) => entry);
+  };
+
+  const render = () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    search.classList.toggle('searching', terms.length > 0);
+    results.replaceChildren();
+    status.textContent = '';
+    if (terms.length === 0) return;
+    if (entries === null) {
+      status.textContent = failed ? 'Search is not available right now' : 'Loading';
+      return;
+    }
+
+    const found = find(terms);
+    if (found.length === 0) status.textContent = 'No results';
+    for (const {module, text, url, isHeading} of found) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = text;
+      if (isHeading) link.append(Object.assign(document.createElement('small'), {textContent: module}));
+      const item = document.createElement('li');
+      item.append(link);
+      results.append(item);
+    }
+  };
+
+  const load = async () => {
+    if (entries !== null || loading) return;
+    loading = true;
+    failed = false;
+    try {
+      const res = await fetch(base);
+      if (!res.ok) throw new Error(`Unexpected status ${res.status}`);
+      entries = (await res.json()).flatMap(([module, ...headings]) => {
+        const url = new URL(module.replaceAll('::', '/'), base);
+        const name = module.toLowerCase();
+        return [
+          {module, text: module, url, haystack: name, name, short: name.split('::').at(-1), isHeading: false},
+          ...headings.map(([text, id]) => {
+            const heading = text.toLowerCase();
+            const target = new URL(`#${encodeURIComponent(id)}`, url);
+            return {module, text, url: target, haystack: `${name} ${heading}`, name: heading, short: heading, isHeading: true};
+          })
+        ];
+      });
+    } catch {
+      failed = true;
+    }
+    loading = false;
+    render();
+  };
+
+  input.addEventListener('focus', load);
+  input.addEventListener('input', render);
+  search.addEventListener('submit', event => {
+    event.preventDefault();
+    results.querySelector('a')?.click();
+  });
+
+  // Browsers restore the query when going back
+  if (document.activeElement === input || input.value !== '') load();
 }

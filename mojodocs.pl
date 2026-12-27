@@ -6,8 +6,11 @@ BEGIN { unshift @INC, "$FindBin::Bin/lib" }
 
 plugin 'MojoDocs';
 
+# Index for the search in the sidebar
+get '/search.json' => app->perldoc_search => 'search';
+
 # Documentation
-any '/:module' => {module => 'Mojolicious/Guides', format => undef} => [module => qr/[^.]+/, format => ['txt']] =>
+any '/*module' => {module => 'Mojolicious/Guides', format => undef} => [module => qr/[^.]+/, format => ['txt']] =>
   app->perldoc;
 
 app->start;

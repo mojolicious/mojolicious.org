@@ -40,8 +40,26 @@ subtest 'Redirects' => sub {
 subtest 'Perldoc' => sub {
   $t->get_ok('/Mojolicious/Guides/Tutorial' => {Host => 'docs.mojolicious.org'})
     ->status_is(200)
-    ->element_exists('.mojo-sidebar a[href="#Hello-World"]')
-    ->element_exists('.mojo-perldoc h2#Hello-World');
+    ->element_exists('.mojo-outline a[href="#Hello-World"]')
+    ->element_exists('.mojo-perldoc h2#Hello-World')
+    ->element_exists('.mojo-sidebar a[href="/Mojo/DOM"]')
+    ->text_like('.mojo-sidebar details[open] a[aria-current=page]', qr/^\s*Tutorial\s*$/)
+    ->element_count_is('.mojo-sidebar [aria-current]', 1);
+
+  subtest 'Every module in the API reference is in the sidebar' => sub {
+    my $dom     = $t->get_ok('/' => {Host => 'docs.mojolicious.org'})->status_is(200)->tx->res->dom;
+    my %sidebar = map { $_->{title} => 1 } $dom->find('.mojo-sidebar nav a')->each;
+    my @modules = $dom->find('.mojo-perldoc #API ~ ul a')->map('text')->each;
+    ok @modules > 50, 'found the API reference';
+    is_deeply [grep { !$sidebar{$_} } @modules], [], 'nothing is missing';
+  };
+};
+
+subtest 'Perldoc search' => sub {
+  $t->get_ok('/search.json' => {Host => 'docs.mojolicious.org'})->status_is(200)->content_type_like(qr/json/);
+  my %index = map { shift(@$_) => $_ } @{$t->tx->res->json};
+  ok((grep { $_->[0] eq 'render_later' && $_->[1] eq 'render_later' } @{$index{'Mojolicious::Controller'}}), 'method');
+  ok !(grep { $_->[0] eq 'SYNOPSIS' } @{$index{'Mojolicious::Controller'}}), 'no boilerplate';
 };
 
 done_testing;
