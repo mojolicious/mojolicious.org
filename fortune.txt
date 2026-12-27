@@ -4,7 +4,6 @@
 9 out of 10 robots recommend Mojolicious
 Do not taunt happy fun web framework
 Every deploy, a Moment of Joy
-Fun is job 1
 It's as if a million lines of CGI cried out and were suddenly silenced
 It's not just delicious, it's Mojolicious
 There's Perl in my framework
