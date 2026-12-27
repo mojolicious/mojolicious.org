@@ -17,9 +17,8 @@ app->start;
 __DATA__
 
 @@ index.html.ep
-% my $url = url_for 'title';
 <script>
-  const ws = new WebSocket('<%= $url->to_abs %>');
+  const ws = new WebSocket('<%= url_for('title')->to_abs %>');
   ws.onmessage = event => { document.body.append(event.data) };
   ws.onopen    = event => { ws.send('https://mojolicious.org') };
 </script>
