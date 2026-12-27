@@ -54,8 +54,9 @@
       <use href="#ufo-belly" fill="#1a0a26" fill-opacity=".28"/>
       <path fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".7" stroke-linecap="round" d="M3.8 51.3Q47 55.8 90.2 51.3"/>
       <g class="ufo-light" fill="#ffe2a6">
-        <circle cx="14" cy="54" r="1.2"/><circle cx="29" cy="56.7" r="1.5"/><circle cx="47" cy="57.7" r="1.7"/>
-        <circle cx="65" cy="56.7" r="1.5"/><circle cx="80" cy="54" r="1.2"/>
+        <ellipse cx="15" cy="55.7" rx="1" ry="1.3"/><ellipse cx="28.5" cy="56.8" rx="1.45" ry="1.55"/>
+        <circle cx="47" cy="57.2" r="1.7"/>
+        <ellipse cx="65.5" cy="56.8" rx="1.45" ry="1.55"/><ellipse cx="79" cy="55.7" rx="1" ry="1.3"/>
         <ellipse cx="47" cy="62.8" rx="13" ry="2.1"/>
       </g>
     </g>
