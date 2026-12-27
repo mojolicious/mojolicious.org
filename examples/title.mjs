@@ -8,14 +8,13 @@ app.get('/', async ctx => {
 });
 
 // WebSocket service used by the template to extract the title from a website
-app.websocket('/title', ctx => {
-  ctx.plain(async ws => {
-    for await (const url of ws) {
-      const res = await ctx.ua.get(url);
-      const html = await res.html();
-      await ws.send(html.at('title').text());
-    }
-  });
+app.websocket('/title', async ctx => {
+  const ws = await ctx.accept();
+  for await (const url of ws) {
+    const res = await ctx.ua.get(url);
+    const html = await res.html();
+    await ws.send(html.at('title').text());
+  }
 });
 
 const template = `
