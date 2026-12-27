@@ -12,7 +12,8 @@
 }
 
 .hljs,
-.hljs-subst {
+.hljs-subst,
+.hljs-variable {
   color:var(--hl-text, #b4bfd1);
 }
 
@@ -25,7 +26,6 @@
 .hljs-bullet,
 .hljs-built_in,
 .hljs-addition,
-.hljs-variable,
 .hljs-template-tag,
 .hljs-template-variable {
   color: var(--hl-string, #9daa7e);

@@ -23,13 +23,54 @@ function mojoliciousQuotes(hljs) {
   return language;
 }
 
-const languages = {bash, css, diff, javascript, json, mojolicious: mojoliciousQuotes, perl, plaintext, sql, xml};
+// Method calls, signatures and async/await should look the same as in JavaScript and Python
+function modernPerl(hljs) {
+  const language = perl(hljs);
+  language.contains.unshift(
+    {scope: 'property', match: /(?<=->)[a-zA-Z_]\w*(?=\s*->)/},
+    {scope: 'title.function', match: /(?<=->)[a-zA-Z_]\w*/},
+    {scope: 'attr', match: /-?\b\w+(?=\s*=>)/, relevance: 0},
+    {begin: [/\bsub/, /\s+/, /[a-zA-Z_][\w:]*/], beginScope: {1: 'keyword', 3: 'title.function'}, relevance: 5},
+    {scope: 'keyword', match: /\b(?:async|await|sub)\b/, relevance: 5}
+  );
+
+  // Has to be last, or quote-like operators such as "qw(...)" would be mistaken for function calls
+  language.contains.push({
+    scope: 'title.function',
+    match: /\b[a-z_]\w*(?=\(|\s+(?:['"]|\w+\s*=>))/,
+    relevance: 0
+  });
+  return language;
+}
+
+// Decorators are method calls too, and not comments
+function friendlyPython(hljs) {
+  const language = python(hljs);
+  language.contains.unshift(
+    {begin: [/^[\t ]*@(?:\w+\.)*/, /\w+/], beginScope: {2: 'title.function'}},
+    {scope: 'title.class', match: /\b[A-Z]\w*(?=\()/}
+  );
+  return language;
+}
+
+const languages = {
+  bash,
+  css,
+  diff,
+  javascript,
+  json,
+  mojolicious: mojoliciousQuotes,
+  perl: modernPerl,
+  plaintext,
+  sql,
+  xml
+};
 for (const [name, language] of Object.entries(languages)) {
   hljs.registerLanguage(name, language);
 }
 
 // Perldoc relies on language detection, and there is no Python to be found in there
-hljs.registerLanguage('python', python);
+hljs.registerLanguage('python', friendlyPython);
 hljs.configure({languages: Object.keys(languages)});
 hljs.highlightAll();
 
