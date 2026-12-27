@@ -203,19 +203,6 @@ html[data-bs-theme=dark] .meadow, html[data-bs-theme=dark] .scene-day {
     display: inline;
   }
 }
-.cloud-top, .cloud-bottom {
-  stop-color: #fff;
-  transition: stop-color 0.8s;
-}
-.cloud-bottom {
-  stop-color: #ececec;
-}
-html[data-bs-theme=dark] .cloud-top {
-  stop-color: #8797b8;
-}
-html[data-bs-theme=dark] .cloud-bottom {
-  stop-color: #536489;
-}
 .scene-cloud {
   animation: drift 23s ease-in-out infinite alternate;
 }
