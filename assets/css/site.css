@@ -171,11 +171,13 @@ html[data-lang=python] [data-set-lang=python] {
 html[data-bs-theme=dark] .sky::before, html[data-bs-theme=dark] .sky::after, html[data-bs-theme=dark] .scene-night {
   opacity: 1;
 }
-html[data-bs-theme=dark] .meadow {
+html[data-bs-theme=dark] .meadow, html[data-bs-theme=dark] .scene-day {
   opacity: 0;
 }
 .scene-night {
   opacity: 0;
+}
+.scene-day, .scene-night {
   transition: opacity 0.8s;
 }
 .scene {
@@ -296,7 +298,7 @@ html[data-bs-theme=dark] .shooting-star {
   height: auto;
   width: 50px;
 }
-.balloon-second .balloon-burner {
+.balloon-second .ufo-light {
   animation-delay: -4s;
 }
 .balloon-third {
@@ -309,7 +311,7 @@ html[data-bs-theme=dark] .shooting-star {
   height: auto;
   width: 30px;
 }
-.balloon-third .balloon-burner {
+.balloon-third .ufo-light {
   animation-delay: -8s;
 }
 @media (min-width: 1400px) {
@@ -338,10 +340,7 @@ html[data-bs-theme=dark] .shooting-star {
   stroke: #5b4630;
   stroke-width: 0.7;
 }
-html[data-bs-theme=dark] .balloon-ropes {
-  stroke: #a08a6c;
-}
-.balloon-burner {
+.ufo-light {
   animation: burn 11s ease-in-out infinite;
 }
 @keyframes bob {
