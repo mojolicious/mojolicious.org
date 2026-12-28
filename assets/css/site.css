@@ -515,8 +515,8 @@ html[data-bs-theme=dark] .shooting-star {
   .section > .floater {
     align-self: end;
     grid-area: 1 / 2 / span 2;
-    margin-bottom: 1rem;
-    margin-top: -2rem;
+    margin-bottom: 2rem;
+    margin-top: -3rem;
   }
   .section > .floater ~ div {
     grid-column: 1 / -1;
@@ -527,10 +527,13 @@ html[data-bs-theme=dark] .shooting-star {
 .floater-flight {
   transform: translateY(calc(var(--flutter) * 1px));
 }
+/* A little light on the ground at night, black on black would be hard to see */
+.floater-moonlight { opacity: 0; }
+html[data-bs-theme=dark] .floater-moonlight { opacity: 0.16; }
 /* Stays on the ground, the higher the icon the smaller and fainter it gets */
 .floater-shadow {
   opacity: calc(0.18 + var(--flutter) * 0.006);
-  transform: translateY(calc(var(--flutter) * -0.12px)) scale(calc(0.9 + var(--flutter) * 0.015));
+  transform: scale(calc(0.9 + var(--flutter) * 0.015));
   transform-box: fill-box;
   transform-origin: center;
 }
