@@ -525,7 +525,7 @@ html[data-bs-theme=dark] .shooting-star {
   .section > .floater ~ h2, .section > .floater ~ p { grid-column: 1; }
 }
 .floater-flight {
-  transform: translateY(calc(var(--flutter) * 1px));
+  transform: translateY(calc(var(--flutter) * 1px - 4px));
 }
 /* A little light on the ground at night, black on black would be hard to see */
 .floater-moonlight { opacity: 0; }
