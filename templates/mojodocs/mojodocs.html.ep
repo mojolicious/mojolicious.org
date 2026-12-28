@@ -58,6 +58,7 @@
       </ul>
     </nav>
   </aside>
+  <template id="copy-button"><%= include 'copy', command => '' %></template>
   <main class="mojo-main">
     <div class="mojo-docinfo">
       <div class="mojo-docpath">

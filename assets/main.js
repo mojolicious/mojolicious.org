@@ -117,7 +117,19 @@ window.addEventListener('hashchange', () => {
   if (tabs.some(tab => tab.dataset.setLang === lang)) setLang(lang);
 });
 
-// Copy the command without the prompt
+// All code in the docs can be copied, commands without the prompt and their output
+const template = document.querySelector('#copy-button');
+if (template !== null && navigator.clipboard !== undefined) {
+  for (const code of document.querySelectorAll('.mojo-perldoc pre > code')) {
+    const text = code.textContent.trimEnd();
+    const commands = [...text.matchAll(/^\$ ((?:.*\\\n)*.*)/gm)].map(match => match[1]);
+    const button = template.content.firstElementChild.cloneNode(true);
+    button.dataset.copy = commands.length > 0 ? commands.join('\n') : text;
+    code.before(button);
+  }
+}
+
+// Copy buttons
 for (const button of document.querySelectorAll('.copy')) {
   button.addEventListener('click', async () => {
     await navigator.clipboard.writeText(button.dataset.copy);

@@ -42,6 +42,7 @@ subtest 'Perldoc' => sub {
     ->status_is(200)
     ->element_exists('.mojo-outline a[href="#Hello-World"]')
     ->element_exists('.mojo-perldoc h2#Hello-World')
+    ->element_exists('template#copy-button .copy')
     ->element_exists('.mojo-sidebar a[href="/Mojo/DOM"]')
     ->text_like('.mojo-sidebar details[open] a[aria-current=page]', qr/^\s*Tutorial\s*$/)
     ->element_count_is('.mojo-sidebar [aria-current]', 1);
