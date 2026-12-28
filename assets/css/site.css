@@ -165,7 +165,7 @@ html[data-lang=python] [data-set-lang=python] {
   height: calc(100px * var(--meadow));
 }
 .sky::after {
-  background-image: url(../images/meadow-night.svg), linear-gradient(#446830, #35562b);
+  background-image: url(../images/meadow-night.svg), linear-gradient(#295338, #1e4030);
   opacity: 0;
 }
 html[data-bs-theme=dark] .sky::before, html[data-bs-theme=dark] .sky::after, html[data-bs-theme=dark] .scene-night {
