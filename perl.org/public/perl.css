@@ -80,9 +80,11 @@
   --panel-high: #201f34;
   --panel-line: #27253a;
   --panel-rim: #38354f;
-  --keyword: #eda566;
-  --string: #a3c490;
-  --version: #8cc6d2;
+  --keyword: #ff9a57;
+  --string: #b5dc74;
+  --variable: #7bd3ea;
+  --function: #ffd166;
+  --number: #f59fb4;
 
   /* Desert */
   --sky-0: #0f1330;
@@ -758,9 +760,11 @@ h2 + p {
   --panel: #14333a;
   --panel-line: #214a52;
   --panel-rim: var(--teal);
-  --keyword: #f2ac6c;
-  --string: #b9cc8c;
-  --version: #94d0d4;
+  --keyword: #ffa766;
+  --string: #c3e37c;
+  --variable: #8be0ee;
+  --function: #ffda7a;
+  --number: #ffb0bd;
 }
 
 .panel-title {
@@ -800,6 +804,14 @@ h2 + p {
   user-select: none;
 }
 
+.d {
+  color: var(--variable);
+}
+
+.f {
+  color: var(--function);
+}
+
 .k {
   color: var(--keyword);
 }
@@ -809,7 +821,7 @@ h2 + p {
 }
 
 .v {
-  color: var(--version);
+  color: var(--number);
 }
 
 /* Steps are connected by a trail */

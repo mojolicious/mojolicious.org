@@ -31,13 +31,13 @@
       <div class="panel-title"><b>top.pl</b> Most requested pages in an access log</div>
 <pre tabindex="0" role="group" aria-label="Source code of top.pl"><code><i class="k">use</i> <i class="v">v<%= $version %></i>;
 
-<i class="k">my</i> %hits;
-<i class="k">while</i> (<i class="k">my</i> $line = &lt;&lt;&gt;&gt;) {
-  $hits{$1}++ <i class="k">if</i> $line =~ <i class="s">/"GET (\S+)/</i>;
+<i class="k">my</i> <i class="d">%hits</i>;
+<i class="k">while</i> (<i class="k">my</i> <i class="d">$line</i> = &lt;&lt;&gt;&gt;) {
+  <i class="d">$hits</i>{<i class="d">$1</i>}++ <i class="k">if</i> <i class="d">$line</i> =~ <i class="s">/"GET (\S+)/</i>;
 }
 
-<i class="k">my</i> @top = <i class="k">sort</i> { $hits{$b} &lt;=&gt; $hits{$a} } <i class="k">keys</i> %hits;
-<i class="k">printf</i> <i class="s">"%5d  %s\n"</i>, $hits{$_}, $_ <i class="k">for splice</i> @top, 0, 10;</code></pre>
+<i class="k">my</i> <i class="d">@top</i> = <i class="f">sort</i> { <i class="d">$hits</i>{<i class="d">$b</i>} &lt;=&gt; <i class="d">$hits</i>{<i class="d">$a</i>} } <i class="f">keys</i> <i class="d">%hits</i>;
+<i class="f">printf</i> <i class="s">"%5d  %s\n"</i>, <i class="d">$hits</i>{<i class="d">$_</i>}, <i class="d">$_</i> <i class="k">for</i> <i class="f">splice</i> <i class="d">@top</i>, <i class="v">0</i>, <i class="v">10</i>;</code></pre>
 <pre class="panel-output"><span class="prompt">$ </span><b>perl top.pl access.log</b>
 <span class="output"> 1204  /
   310  /docs
@@ -59,7 +59,7 @@
     <li>
       <div class="row-label">Write <small>hello.pl</small></div>
 <pre><code><i class="k">use</i> <i class="v">v<%= $version %></i>;
-<i class="k">say</i> <i class="s">'Hello, Perl!'</i>;</code></pre>
+<i class="f">say</i> <i class="s">'Hello, Perl!'</i>;</code></pre>
     </li>
     <li><%= $terminal->('Run', 'caravan run hello.pl', 'Hello, Perl!') %></li>
     <li><%= $terminal->('Extend', 'caravan add Path::Tiny') %></li>
