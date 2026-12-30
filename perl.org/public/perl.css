@@ -306,6 +306,7 @@ path.near { fill: var(--near); }
 .px-h { fill: var(--camel-light); }
 .px-i { fill: var(--trim, var(--camel)); }
 .px-k { fill: var(--inside); }
+.px-l { fill: #f79a3c; opacity: 0.16; }
 .px-m { fill: #f3eedb; }
 .px-M { fill: #d3ccc4; }
 .px-n { fill: #cfc8ff; opacity: 0.16; }
@@ -441,11 +442,15 @@ g.near {
 
 .fire {
   --beat: 0.18s;
+}
+
+/* Only needed at night */
+.fire, .lantern {
   opacity: 0;
   transition: opacity 0.8s;
 }
 
-[data-theme=dark] .fire {
+[data-theme=dark] :is(.fire, .lantern) {
   opacity: 1;
 }
 

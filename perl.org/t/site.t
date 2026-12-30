@@ -22,6 +22,7 @@ subtest 'Desert' => sub {
   $t->get_ok('/')->status_is(200)->element_exists("pattern#$_ path.$_") for qw(far mid trail near);
   $t->element_count_is('.scene .walker', 10)->text_like('.scene style', qr/^\@keyframes climb \{0\.000%/);
   $t->element_exists($_) for '.scene .sun.theme', '.scene .moon.theme', 'button.theme';
+  $t->element_exists('.walker .lantern');
 
   subtest 'Every frame of a sprite has the same size' => sub {
     for my $file ($t->app->home->child('sprites')->list->each) {

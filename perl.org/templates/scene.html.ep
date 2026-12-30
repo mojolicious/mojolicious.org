@@ -2,7 +2,7 @@
 <svg class="scene" aria-hidden="true">
   <style><%= climb('climb', -24, 3, 14) %></style>
   <defs>
-    % for my $name (qw(calf camel devil fire pool zzz)) {
+    % for my $name (qw(calf camel devil fire lantern pool zzz)) {
       <g id="<%= $name %>"><%= sprite($name) %></g>
     % }
     <pattern id="stars" width="170" height="110" patternUnits="userSpaceOnUse">
@@ -62,7 +62,15 @@
         % my ($width, $height) = $name eq 'calf' ? (14, 12) : (22, 18);
         <g class="walker <%= $blanket ? "blanket-$blanket" : '' %> <%= $wide ? 'walker-wide' : '' %>" style="--x: <%= $x %>">
           <g class="climber">
+            %# The first one lights the way
+            % my $first = $walker == $caravan[0];
+            % if ($first) {
+              <g class="lantern" transform="translate(12 -15)"><%= sprite('glow') %></g>
+            % }
             <g transform="translate(0 -<%= $height - 1 %>)"><%= $frames->($name, $width, $height, 4) %></g>
+            % if ($first) {
+              <g class="lantern" transform="translate(17 -11)"><%= $frames->('lantern', 4, 7, 4) %></g>
+            % }
           </g>
         </g>
       % }
