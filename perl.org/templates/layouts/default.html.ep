@@ -9,7 +9,7 @@
     <meta name="darkreader-lock">
     <title>The Perl Programming Language</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    %= stylesheet '/perl.css'
+    %= stylesheet url_for('/perl.css')->query(v => $style)
     <script>
       // The choice is only remembered if the browser allows storage, access throws if it is blocked
       let storage = null;
