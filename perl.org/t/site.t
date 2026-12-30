@@ -46,7 +46,7 @@ subtest 'Example' => sub {
 subtest 'Assets' => sub {
   my $dom = $t->get_ok('/')->tx->res->dom;
   like $dom->at('link[rel=stylesheet]')->{href}, qr!^/perl\.css\?v=\w{32}$!, 'address depends on the content';
-  $t->get_ok($_)->status_is(200) for $dom->find('link[href]')->map(attr => 'href')->each;
+  $t->get_ok($_)->status_is(200) for map { $_->{href} // $_->{src} } $dom->find('link[href], img[src]')->each;
 };
 
 done_testing;

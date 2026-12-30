@@ -103,8 +103,8 @@
     <a href="https://perldoc.perl.org/perlintro"><b>Introduction</b> A quick tour of the language for beginners.</a>
     <a href="https://perldoc.perl.org"><b>Documentation</b> Tutorials and the language reference.</a>
     <a href="https://metacpan.org"><b>Modules</b> Search CPAN, the archive of Perl libraries.</a>
-    <a href="https://www.perl.org/community.html"><b>Community</b> Mailing lists, user groups and conferences.</a>
-    <a href="https://perldoc.perl.org/perldelta"><b>What’s new</b> Everything that has changed in Perl <%= $version %>.</a>
-    <a href="https://github.com/Perl/perl5"><b>Source</b> Follow the development, or report a bug.</a>
+    <a href="https://www.perl.org/community.html"><b>Community</b> Mailing lists, chat and user groups.</a>
+    <a href="https://www.perl.org/events.html"><b>Events</b> Conferences and local meetings.</a>
+    <a href="https://www.perl.org/contribute.html"><b>Contribute</b> Report bugs and help with development.</a>
   </div>
 </section>

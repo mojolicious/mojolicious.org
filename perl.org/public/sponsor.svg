@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="48" viewBox="0 0 140 48" fill="#666">
+  <path transform="translate(6 6) scale(3)" shape-rendering="crispEdges" d="M4 0h3v1h-3zM4 1h3v1h-3zM0 2h2v1h-2zM4 2h3v1h-3zM0 3h2v1h-2zM4 3h3v1h-3zM9 3h2v1h-2zM0 4h2v1h-2zM4 4h3v1h-3zM9 4h2v1h-2zM0 5h7v1h-7zM9 5h2v1h-2zM1 6h6v1h-6zM9 6h2v1h-2zM4 7h7v1h-7zM4 8h6v1h-6zM4 9h3v1h-3zM4 10h3v1h-3zM4 11h3v1h-3z"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="600">
+    <text x="52" y="21">Your logo</text>
+    <text x="52" y="41">here</text>
+  </g>
+</svg>
