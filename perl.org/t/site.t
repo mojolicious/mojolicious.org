@@ -8,14 +8,14 @@ my $t = Test::Mojo->new(curfile->dirname->sibling('perl.pl'));
 
 subtest 'Frontpage' => sub {
   $t->get_ok('/')->status_is(200)->element_exists('html[data-theme=light]')->text_like('h1', qr/Write it today/);
-  $t->element_exists('.steps .copy[data-command="caravan init --perl 5.44"]');
+  $t->element_exists('.steps .copy[data-command="perl -v"]');
 };
 
 subtest 'Accessibility' => sub {
   $t->get_ok('/')->status_is(200)->element_exists($_)
     for 'body > header nav', 'main h1', '.example pre[tabindex="0"][aria-label]', '.steps[role=list]', '[role=status]';
   my $labels = $t->tx->res->dom->find('.copy')->map(attr => 'aria-label')->to_array;
-  is_deeply $labels, ['Copy install command', 'Copy create command', 'Copy extend command'], 'right labels';
+  is_deeply $labels, ['Copy check command'], 'right labels';
 };
 
 subtest 'Desert' => sub {
@@ -42,6 +42,9 @@ subtest 'Example' => sub {
   $dir->child('top.pl')->spew($code);
   $dir->child('access.log')->spew(join "\n", map {qq{"GET $_ HTTP/1.1"}} qw(/ /docs /));
   is qx{$^X $dir/top.pl $dir/access.log}, "    2  /\n    1  /docs\n", 'right output';
+
+  $dir->child('hello.pl')->spew($t->tx->res->dom->at('.steps code')->all_text);
+  is qx{$^X $dir/hello.pl}, "Hello, Perl!\n", 'right output';
 };
 
 subtest 'Assets' => sub {

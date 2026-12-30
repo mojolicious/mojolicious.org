@@ -1,10 +1,8 @@
 % layout 'default';
 % my $terminal = begin
   % my ($label, $command, $output) = @_;
-  %# Long addresses break after a slash on narrow screens
-  % my $breakable = b($command)->xml_escape =~ s!(?<=\w/)!<wbr>!gr;
   <div class="row-label"><%= $label %></div>
-  <pre><span class="prompt">$ </span><b><%== $breakable %></b><% if ($output) { %><span class="output"><%= "\n$output" %></span><% } %></pre>
+  <pre><span class="prompt">$ </span><b><%= $command %></b><% if ($output) { %><span class="output"><%= "\n$output" %></span><% } %></pre>
   % if (!$output) {
     <button type="button" class="copy" aria-label="Copy <%= lc $label %> command" data-command="<%= $command %>">
       <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -49,20 +47,17 @@
 <section id="start">
   <h2>Getting started</h2>
   <p>
-    All you need is <a href="https://caravan.cpanmin.us">Caravan</a>, a single binary that takes care of Perl itself, your
-    projects and their modules. Start on macOS or Linux, then take your code anywhere. Perl has been ported to more than 100
-    platforms, <a href="https://www.perl.org/get.html">from Windows to mainframes</a>.
+    Perl already comes with macOS and most Linux distributions. If you don’t have it yet, or want the latest version, head
+    over to the <a href="https://www.perl.org/get.html">download page</a>. Perl has been ported to more than 100 platforms,
+    from Windows to mainframes.
   </p>
   <ol class="panel steps" role="list">
-    <li><%= $terminal->('Install', 'curl -fsSL https://caravan.cpanmin.us/install.sh | sh') %></li>
-    <li><%= $terminal->('Create', "caravan init --perl $version") %></li>
+    <li><%= $terminal->('Check', 'perl -v') %></li>
     <li>
       <div class="row-label">Write <small>hello.pl</small></div>
-<pre><code><i class="k">use</i> <i class="v">v<%= $version %></i>;
-<i class="f">say</i> <i class="s">'Hello, Perl!'</i>;</code></pre>
+<pre><code><i class="f">print</i> <i class="s">"Hello, Perl!\n"</i>;</code></pre>
     </li>
-    <li><%= $terminal->('Run', 'caravan run hello.pl', 'Hello, Perl!') %></li>
-    <li><%= $terminal->('Extend', 'caravan add Path::Tiny') %></li>
+    <li><%= $terminal->('Run', 'perl hello.pl', 'Hello, Perl!') %></li>
   </ol>
 </section>
 
