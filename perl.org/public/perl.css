@@ -207,7 +207,7 @@ pre > code {
   outline-offset: 3px;
 }
 
-section p a {
+section p a, footer a {
   color: var(--strong);
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-decoration-thickness: 1px;
@@ -215,7 +215,7 @@ section p a {
   transition: text-decoration-color 0.15s;
 }
 
-section p a:hover {
+section p a:hover, footer a:hover {
   text-decoration-color: var(--accent);
 }
 
@@ -883,9 +883,17 @@ h2 + p {
   margin-top: 2.25rem;
 }
 
+/* As wide as the widest icon, so all titles line up */
+.why > div {
+  display: grid;
+  grid-template-columns: 57px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 1rem;
+}
+
 .why svg {
-  display: block;
-  margin-bottom: 1rem;
+  grid-row: span 2;
+  justify-self: center;
 }
 
 [data-theme=dark] .why svg {
@@ -970,6 +978,11 @@ footer {
   .intro {
     padding-top: 0.5rem;
   }
+
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 41rem;
+  }
 }
 
 @media (max-width: 47.99rem) {
@@ -982,10 +995,6 @@ footer {
     order: 1;
     width: 100%;
     gap: 1.25rem;
-  }
-
-  .why {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .links {
