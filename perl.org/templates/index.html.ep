@@ -51,7 +51,7 @@
   <p>
     All you need is <a href="https://caravan.cpanmin.us">Caravan</a>, a single binary that takes care of Perl itself, your
     projects and their modules. Start on macOS or Linux, then take your code anywhere. Perl has been ported to more than 100
-    platforms, from Windows to mainframes.
+    platforms, <a href="https://www.perl.org/get.html">from Windows to mainframes</a>.
   </p>
   <ol class="panel steps" role="list">
     <li><%= $terminal->('Install', 'curl -fsSL https://caravan.cpanmin.us/install.sh | sh') %></li>

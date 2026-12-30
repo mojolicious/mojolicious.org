@@ -102,8 +102,10 @@
         <section>
           <h2>More Perl</h2>
           <ul role="list">
-            <li><a href="https://perldoc.perl.org/perldelta">What’s new in <%= $version %></a></li>
+            <li><a href="https://perldoc.perl.org/perldelta">What’s new in <%= $version %>.0</a></li>
+            <li><a href="https://learn.perl.org">Learn Perl</a></li>
             <li><a href="https://github.com/Perl/perl5">Source code</a></li>
+            <li><a href="https://dev.perl.org">Perl development</a></li>
             <li><a href="https://blogs.perl.org">Blogs</a></li>
             <li><a href="https://jobs.perl.org">Jobs</a></li>
             <li><a href="https://www.perlfoundation.org">The Perl and Raku Foundation</a></li>
