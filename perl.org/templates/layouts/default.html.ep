@@ -36,35 +36,42 @@
         const copy = event.target.closest('.copy');
         if (copy) {
           await navigator.clipboard.writeText(copy.dataset.command);
+          const status = document.querySelector('.status');
           copy.classList.add('copied');
-          setTimeout(() => copy.classList.remove('copied'), 1500);
+          status.textContent = 'Copied';
+          setTimeout(() => {
+            copy.classList.remove('copied');
+            status.textContent = '';
+          }, 1500);
         }
       });
     </script>
   </head>
   <body>
-    <div class="top">
-      %= include 'scene'
-      <header class="column">
-        <a class="logo" href="/">
-          <svg width="44" height="36" viewBox="0 0 22 18" aria-hidden="true"><%= sprite('camel') %></svg>
-          Perl
-        </a>
-        <nav>
-          <a href="#start">Start</a>
-          <a href="https://perldoc.perl.org">Docs</a>
-          <a href="https://metacpan.org">Modules</a>
-          <a href="https://www.perl.org/community.html">Community</a>
-        </nav>
-        <button type="button" class="theme theme-toggle" role="switch" aria-label="Dark mode" aria-checked="false">
-          % for my $name (qw(to-day to-night)) {
-            <svg class="<%= $name %>" width="33" height="33" viewBox="0 0 11 11" aria-hidden="true"><%= sprite($name) %></svg>
-          % }
-        </button>
-      </header>
-      %= content 'hero'
-    </div>
-    <main class="column"><%= content %></main>
+    <header class="column">
+      <a class="logo" href="/">
+        <svg width="44" height="36" viewBox="0 0 22 18" aria-hidden="true"><%= sprite('camel') %></svg>
+        Perl
+      </a>
+      <nav>
+        <a href="#start">Start</a>
+        <a href="https://perldoc.perl.org">Docs</a>
+        <a href="https://metacpan.org">Modules</a>
+        <a href="https://www.perl.org/community.html">Community</a>
+      </nav>
+      <button type="button" class="theme theme-toggle" role="switch" aria-label="Dark mode" aria-checked="false">
+        % for my $name (qw(to-day to-night)) {
+          <svg class="<%= $name %>" width="33" height="33" viewBox="0 0 11 11" aria-hidden="true"><%= sprite($name) %></svg>
+        % }
+      </button>
+    </header>
+    <main>
+      <div class="top">
+        %= include 'scene'
+        %= content 'hero'
+      </div>
+      <div class="column"><%= content %></div>
+    </main>
     <footer class="column">
       <svg class="fox" width="42" height="42" viewBox="0 0 14 14" aria-hidden="true">
         %= sprite('fox')
@@ -73,5 +80,6 @@
         A design study by <a href="https://github.com/kraih">Sebastian Riedel</a>, and not the official website of Perl.
       </p>
     </footer>
+    <div class="status" role="status"></div>
   </body>
 </html>

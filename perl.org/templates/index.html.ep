@@ -1,10 +1,12 @@
 % layout 'default';
 % my $terminal = begin
   % my ($label, $command, $output) = @_;
+  %# Long addresses break after a slash on narrow screens
+  % my $breakable = b($command)->xml_escape =~ s!(?<=\w/)!<wbr>!gr;
   <div class="row-label"><%= $label %></div>
-  <pre><span class="prompt">$ </span><b><%= $command %></b><% if ($output) { %><span class="output"><%= "\n$output" %></span><% } %></pre>
+  <pre><span class="prompt">$ </span><b><%== $breakable %></b><% if ($output) { %><span class="output"><%= "\n$output" %></span><% } %></pre>
   % if (!$output) {
-    <button type="button" class="copy" aria-label="Copy command" data-command="<%= $command %>">
+    <button type="button" class="copy" aria-label="Copy <%= lc $label %> command" data-command="<%= $command %>">
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path class="copy-icon" d="M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>
         <path class="copied-icon" d="M3 8.5l3.5 3.5L13 4.5"/>
@@ -27,7 +29,7 @@
     </div>
     <div class="panel example">
       <div class="panel-title"><b>top.pl</b> Most requested pages in an access log</div>
-<pre><code><i class="k">use</i> <i class="v">v<%= $version %></i>;
+<pre tabindex="0" role="group" aria-label="Source code of top.pl"><code><i class="k">use</i> <i class="v">v<%= $version %></i>;
 
 <i class="k">my</i> %hits;
 <i class="k">while</i> (<i class="k">my</i> $line = &lt;&lt;&gt;&gt;) {
@@ -51,7 +53,7 @@
     projects and their modules. Start on macOS or Linux, then take your code anywhere. Perl has been ported to more than 100
     platforms, from Windows to mainframes.
   </p>
-  <ol class="panel steps">
+  <ol class="panel steps" role="list">
     <li><%= $terminal->('Install', 'curl -fsSL https://caravan.cpanmin.us/install.sh | sh') %></li>
     <li><%= $terminal->('Create', "caravan init --perl $version") %></li>
     <li>

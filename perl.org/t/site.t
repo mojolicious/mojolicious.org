@@ -11,6 +11,13 @@ subtest 'Frontpage' => sub {
   $t->element_exists('.steps .copy[data-command="caravan init --perl 5.44"]');
 };
 
+subtest 'Accessibility' => sub {
+  $t->get_ok('/')->status_is(200)->element_exists($_)
+    for 'body > header nav', 'main h1', '.example pre[tabindex="0"][aria-label]', '.steps[role=list]', '[role=status]';
+  my $labels = $t->tx->res->dom->find('.copy')->map(attr => 'aria-label')->to_array;
+  is_deeply $labels, ['Copy install command', 'Copy create command', 'Copy extend command'], 'right labels';
+};
+
 subtest 'Desert' => sub {
   $t->get_ok('/')->status_is(200)->element_exists("pattern#$_ path.$_") for qw(far mid trail near);
   $t->element_count_is('.scene .walker', 10)->text_like('.scene style', qr/^\@keyframes climb \{0\.000%/);

@@ -140,6 +140,8 @@ html {
 
 /* Dawn and dusk take a moment */
 body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   background: var(--paper);
   color: var(--text);
@@ -185,6 +187,7 @@ pre {
   margin: 0;
   font-size: 0.84375rem;
   line-height: 1.65;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
@@ -201,7 +204,7 @@ pre > code {
   white-space: nowrap;
 }
 
-:is(a, button):focus-visible {
+:is(a, button, pre):focus-visible {
   border-radius: 0.25rem;
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -219,8 +222,31 @@ section p a:hover, footer a:hover {
   text-decoration-color: var(--accent);
 }
 
+/* Only for screen readers */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The desert starts behind the header, and the hero below it */
+main {
+  display: grid;
+  grid-area: 1 / 1 / span 3;
+  grid-template: subgrid / minmax(0, 1fr);
+}
+
+.hero {
+  grid-row: 2;
+}
+
 /* Desert, the position of everything is rounded to keep the pixels square */
 .top {
+  display: grid;
+  grid-row: span 2;
+  grid-template: subgrid / minmax(0, 1fr);
   position: relative;
   overflow: hidden;
   background: var(--sky-0);
@@ -511,7 +537,8 @@ g.near {
 
 /* Header */
 header {
-  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
   display: flex;
   align-items: center;
   gap: 1.75rem;
@@ -935,7 +962,7 @@ h3 {
   background: var(--panel-high);
 }
 
-.links a:focus-visible {
+.example pre:focus-visible, .links a:focus-visible {
   outline-offset: -3px;
 }
 
