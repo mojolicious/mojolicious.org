@@ -6,6 +6,7 @@ BEGIN { unshift @INC, "$FindBin::Bin/lib" }
 
 plugin Fortune => {path                   => app->home->child('fortune.txt')};
 plugin Mount   => {'docs.mojolicious.org' => app->home->child('mojodocs.pl')};
+plugin Mount   => {'perl.mojolicious.org' => app->home->child('perl.org', 'perl.pl')};
 
 # Redirect "mojolicio.us" to "mojolicious.org"
 hook before_dispatch => sub ($c) {

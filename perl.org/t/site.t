@@ -1,0 +1,44 @@
+use Mojo::Base -strict;
+
+use Test::Mojo;
+use Test::More;
+use Mojo::File qw(curfile);
+
+my $t = Test::Mojo->new(curfile->dirname->sibling('perl.pl'));
+
+subtest 'Frontpage' => sub {
+  $t->get_ok('/')->status_is(200)->element_exists('html[data-theme=light]')->text_like('h1', qr/Write it today/);
+  $t->element_exists('.steps .copy[data-command="caravan init --perl 5.44"]');
+};
+
+subtest 'Desert' => sub {
+  $t->get_ok('/')->status_is(200)->element_exists("pattern#$_ path.$_") for qw(far mid trail near);
+  $t->element_count_is('.scene .walker', 10)->text_like('.scene style', qr/^\@keyframes climb \{0\.000%/);
+  $t->element_exists($_) for '.scene .sun.theme', '.scene .moon.theme', 'button.theme';
+
+  subtest 'Every frame of a sprite has the same size' => sub {
+    for my $file ($t->app->home->child('sprites')->list->each) {
+      my %sizes = map {
+        join('x', map {length} split /\n/) => 1
+      } split /\n\n/, $file->slurp;
+      my ($size) = keys %sizes;
+      ok keys %sizes == 1 && $size =~ /^(\d+)(?:x\1)*$/, $file->basename;
+    }
+  };
+};
+
+subtest 'Example' => sub {
+  my $code = $t->get_ok('/')->tx->res->dom->at('.example code')->all_text;
+  $code =~ s/^use v5\.44/use v5.26/;
+  my $dir = Mojo::File::tempdir;
+  $dir->child('top.pl')->spew($code);
+  $dir->child('access.log')->spew(join "\n", map {qq{"GET $_ HTTP/1.1"}} qw(/ /docs /));
+  is qx{$^X $dir/top.pl $dir/access.log}, "    2  /\n    1  /docs\n", 'right output';
+};
+
+subtest 'Assets' => sub {
+  my $dom = $t->get_ok('/')->tx->res->dom;
+  $t->get_ok($_)->status_is(200) for $dom->find('link[href]')->map(attr => 'href')->each;
+};
+
+done_testing;

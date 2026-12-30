@@ -63,4 +63,13 @@ subtest 'Perldoc search' => sub {
   ok !(grep { $_->[0] eq 'SYNOPSIS' } @{$index{'Mojolicious::Controller'}}), 'no boilerplate';
 };
 
+subtest 'Perl' => sub {
+  my %host = (Host => 'perl.mojolicious.org');
+  $t->get_ok('/' => {%host})
+    ->status_is(200)
+    ->element_exists('meta[name=robots][content=noindex]')
+    ->text_is('title', 'The Perl Programming Language');
+  $t->get_ok('/perl.css' => {%host})->status_is(200)->content_type_like(qr/css/);
+};
+
 done_testing;

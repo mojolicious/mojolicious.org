@@ -1,0 +1,85 @@
+%# Everything is drawn in pixels that are 3px wide, and measured up from the bottom edge
+<svg class="scene" aria-hidden="true">
+  <style><%= climb('climb', -24, 3, 14) %></style>
+  <defs>
+    % for my $name (qw(calf camel devil fire pool zzz)) {
+      <g id="<%= $name %>"><%= sprite($name) %></g>
+    % }
+    <pattern id="stars" width="170" height="110" patternUnits="userSpaceOnUse">
+      % my @stars = ([6, 8], [29, 71], [44, 24], [67, 98], [81, 44], [103, 9], [118, 80], [131, 31], [149, 62], [163, 103]);
+      % for my $i (0 .. $#stars) {
+        <rect class="star<%= $i % 3 ? ' star-faint' : '' %>" x="<%= $stars[$i][0] %>" y="<%= $stars[$i][1] %>" width="1"
+          height="1"/>
+      % }
+    </pattern>
+  </defs>
+
+  % my $frames = begin
+    % my ($name, $width, $height, $count) = @_;
+    <svg width="<%= $width %>" height="<%= $height %>">
+      <use class="frames" href="#<%= $name %>" style="--frames: <%= $count %>; --width: <%= $width %>"/>
+    </svg>
+  % end
+
+  <g class="ground">
+    <g transform="scale(3)">
+      %= fade('sky-1', 116, 12)
+      %= fade('sky-2', 102, 12)
+      %= fade('sky-3', 89, 12)
+      %= fade('sky-4', 76, 10)
+
+      %# Stars stay out of the way of the text
+      <g class="stars">
+        <rect class="stars-side" y="-400" height="400" fill="url(#stars)"/>
+        <rect class="stars-side stars-right" y="-400" height="400" fill="url(#stars)"/>
+        <rect class="stars-low" y="-116" width="100%" height="116" fill="url(#stars)"/>
+      </g>
+
+      <g class="clouds">
+        <g class="cloud cloud-left" transform="translate(0 -168)"><%= sprite('cloud') %></g>
+        <g class="cloud cloud-right" transform="translate(0 -204)"><%= sprite('cloud') %></g>
+        <g class="cloud cloud-low" transform="translate(0 -124)"><%= sprite('cloud') %></g>
+      </g>
+
+      %# A click on sun or moon switches between day and night
+      <g class="orbit">
+        <g class="sun theme" transform="translate(-21 -104)"><%= sprite('sun') %></g>
+        <g class="moon theme" transform="translate(-21 -104)"><%= sprite('moon') %></g>
+      </g>
+
+      %= dunes('far')
+
+      %# Crosses the far dunes every now and then
+      <g class="devil-path"><g class="devil" transform="translate(0 -65)"><%= $frames->('devil', 11, 16, 4) %></g></g>
+
+      %= dunes('mid')
+
+      %# Camels take one step for every pixel they move, and start where they would be after walking in from the left
+      % my @caravan = (['camel', 148, 'red'], ['camel', 123, 'teal'], ['camel', 97, 'ochre'], ['camel', 71, 'red'], ['calf', 51]);
+      % my @others  = (['camel', 566], ['calf', 547], ['camel', 1010, 'teal', 1], ['camel', 984, 'red', 1], ['camel', 1120, '', 1]);
+      % for my $walker (@caravan, @others) {
+        % my ($name, $x, $blanket, $wide) = @$walker;
+        % my ($width, $height) = $name eq 'calf' ? (14, 12) : (22, 18);
+        <g class="walker <%= $blanket ? "blanket-$blanket" : '' %> <%= $wide ? 'walker-wide' : '' %>" style="--x: <%= $x %>">
+          <g class="climber">
+            <g transform="translate(0 -<%= $height - 1 %>)"><%= $frames->($name, $width, $height, 4) %></g>
+          </g>
+        </g>
+      % }
+
+      %= dunes('trail')
+
+      <g class="near">
+        %= dunes('near')
+        <g transform="translate(238 -41)"><%= sprite('palm') %></g>
+        <g transform="translate(252 -33)"><%= sprite('sapling') %></g>
+        <g transform="translate(300 -41) matrix(-1 0 0 1 19 0)"><%= sprite('palm') %></g>
+        <g transform="translate(326 -25) matrix(-1 0 0 1 22 0)"><%= sprite('asleep') %></g>
+        <g class="zzz" transform="translate(331 -38)"><%= $frames->('zzz', 12, 13, 4) %></g>
+        <g class="fire" transform="translate(315 -21)"><%= $frames->('fire', 7, 6, 3) %></g>
+        <g class="water" transform="translate(248 -22)"><%= $frames->('pool', 62, 11, 2) %></g>
+      </g>
+      %= fade('paper', 10, 10)
+    </g>
+  </g>
+</svg>

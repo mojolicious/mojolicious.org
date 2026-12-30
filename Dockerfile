@@ -3,6 +3,7 @@ WORKDIR /opt/mojo
 
 COPY examples/ examples/
 COPY lib/ lib/
+COPY perl.org/ perl.org/
 COPY public/ public/
 COPY templates/ templates/
 COPY fortune.txt .
