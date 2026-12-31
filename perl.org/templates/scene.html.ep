@@ -21,6 +21,9 @@
     </svg>
   % end
 
+  %# The background of the page can flicker in some browsers, so the picture brings its own sky
+  <rect class="sky-0" width="100%" height="100%"/>
+
   <g class="ground">
     <g transform="scale(3)">
       %= fade('sky-1', 116, 12)

@@ -276,6 +276,7 @@ svg:has([class^=px-]) {
   transition: fill 0.8s;
 }
 
+.sky-0 { fill: var(--sky-0); }
 .sky-1 { fill: var(--sky-1); }
 .sky-2 { fill: var(--sky-2); }
 .sky-3 { fill: var(--sky-3); }
