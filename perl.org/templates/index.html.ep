@@ -17,8 +17,8 @@
     <div class="intro">
       <h1>Write it today. <span>Run it for decades.</span></h1>
       <p>
-        Perl programs from the nineties still run, and yours can last just as long. Build small scripts and big systems you
-        won’t have to rewrite every few years.
+        Build small scripts and big systems you won’t have to rewrite every few years. Perl keeps moving forward, and takes
+        your code along.
       </p>
       <div class="actions">
         <a class="button" href="#start">Get started</a>
@@ -27,9 +27,7 @@
     </div>
     <div class="panel example">
       <div class="panel-title"><b>top.pl</b> Most requested pages in an access log</div>
-<pre tabindex="0" role="group" aria-label="Source code of top.pl"><code><i class="k">use</i> <i class="v">v<%= $version %></i>;
-
-<i class="k">my</i> <i class="d">%hits</i>;
+<pre tabindex="0" role="group" aria-label="Source code of top.pl"><code><i class="k">my</i> <i class="d">%hits</i>;
 <i class="k">while</i> (<i class="k">my</i> <i class="d">$line</i> = &lt;&lt;&gt;&gt;) {
   <i class="d">$hits</i>{<i class="d">$1</i>}++ <i class="k">if</i> <i class="d">$line</i> =~ <i class="s">/"GET (\S+)/</i>;
 }
@@ -66,10 +64,10 @@
   <div class="why">
     <div>
       <svg width="39" height="51" viewBox="0 0 13 17" aria-hidden="true"><%= sprite('hourglass') %></svg>
-      <h3>Old code keeps running</h3>
+      <h3>Upgrade without a rewrite</h3>
       <p>
-        Backward compatibility is official policy. New features wait behind <code>use v<%= $version %></code>, so a new Perl
-        doesn’t mean a rewrite.
+        Backward compatibility is official policy. New features wait behind <code>use v<%= $version %></code>, so your
+        existing code can stay as it is.
       </p>
     </div>
     <div>

@@ -37,8 +37,7 @@ subtest 'Desert' => sub {
 
 subtest 'Example' => sub {
   my $code = $t->get_ok('/')->tx->res->dom->at('.example code')->all_text;
-  $code =~ s/^use v5\.44/use v5.26/;
-  my $dir = Mojo::File::tempdir;
+  my $dir  = Mojo::File::tempdir;
   $dir->child('top.pl')->spew($code);
   $dir->child('access.log')->spew(join "\n", map {qq{"GET $_ HTTP/1.1"}} qw(/ /docs /));
   is qx{$^X $dir/top.pl $dir/access.log}, "    2  /\n    1  /docs\n", 'right output';
