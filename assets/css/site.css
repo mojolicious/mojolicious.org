@@ -10,6 +10,7 @@ html {
   --mojo-navbar: #1f2228;
   --mojo-panel-line: #373c46;
   --mojo-panel: #282c34;
+  --mojo-side: #ecf0f4;
   --mojo-strong: #1b1f24;
   --mojo-text: #343b43;
   /* Everything on the frontpage shares two edges and one axis for labels */
@@ -34,6 +35,7 @@ html[data-bs-theme=dark] {
   --mojo-navbar: #0c0f14;
   --mojo-panel-line: #29303a;
   --mojo-panel: #181d25;
+  --mojo-side: #0e1116;
   --mojo-strong: #eef2f6;
   --mojo-text: #c3ccd6;
 }
@@ -1083,7 +1085,6 @@ html[data-bs-theme=light] .mojo-perldoc {
   opacity: 1;
 }
 .mojo-docinfo {
-  border-bottom: 1px solid var(--mojo-border);
   display: flex;
   flex-wrap: wrap;
   font-size: 0.875rem;
@@ -1098,9 +1099,6 @@ html[data-bs-theme=light] .mojo-perldoc {
   text-decoration: underline;
   text-decoration-color: var(--mojo-accent);
   text-underline-offset: 0.2em;
-}
-.mojo-docfooter {
-  border-top: 1px solid var(--mojo-border);
 }
 .mojo-docpath {
   color: var(--mojo-muted);
@@ -1234,6 +1232,11 @@ html[data-bs-theme=light] .mojo-perldoc {
   color: var(--mojo-muted);
   padding-top: 0.5rem;
 }
+/* Exactly the sidebar, text and outline next to each other */
+.mojo-docwidth {
+  margin-inline: auto;
+  max-width: 86.5rem;
+}
 .mojo-main {
   max-width: 54rem;
   min-width: 0;
@@ -1245,13 +1248,18 @@ html[data-bs-theme=light] .mojo-perldoc {
     display: grid;
     grid-template-columns: 16.5rem minmax(0, 1fr);
     grid-template-rows: auto 1fr;
+    min-height: calc(100vh - 4rem);
   }
   .mojo-main {
     padding: 0 3rem;
   }
+  /* The shadow continues the background to the edge of the window */
   .mojo-sidebar {
+    background-color: var(--mojo-side);
     border-bottom: 0;
     border-right: 1px solid var(--mojo-border);
+    box-shadow: 0 0 0 100vw var(--mojo-side);
+    clip-path: inset(0 0 0 -100vw);
     grid-row: 1 / span 2;
   }
   .mojo-sidebar .mojo-scroll {
@@ -1263,10 +1271,11 @@ html[data-bs-theme=light] .mojo-perldoc {
     top: 0;
   }
   .mojo-search {
-    background-color: var(--mojo-bg);
+    background-color: var(--mojo-side);
     padding-top: 1rem;
     position: sticky;
     top: 0;
+    z-index: 1;
   }
   .mojo-outline :is(.mojo-fold, .mojo-scroll) {
     padding-inline: 3rem;

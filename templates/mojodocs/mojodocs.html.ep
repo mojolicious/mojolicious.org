@@ -1,9 +1,9 @@
 % layout 'mojolicious', title => $title;
 <a id="toc"></a>
 <header>
-  %= include 'menubar', container => 'container-fluid px-3'
+  %= include 'menubar', container => 'container-fluid px-3 mojo-docwidth'
 </header>
-<div class="mojo-layout">
+<div class="mojo-layout mojo-docwidth">
   <aside class="mojo-sidebar" aria-label="Pages and search">
     <button class="mojo-fold d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mojo-pages"
       aria-controls="mojo-pages" aria-expanded="false">Pages and search</button>
@@ -86,7 +86,7 @@
       </div>
     </main>
     <footer>
-      %= include 'footer', container => 'mojo-docfooter'
+      %= include 'footer', container => ''
     </footer>
   </div>
 </div>
