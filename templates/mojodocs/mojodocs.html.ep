@@ -59,32 +59,34 @@
     </div>
   </nav>
   <template id="copy-button"><%= include 'copy', command => '' %></template>
-  <main id="mojo-main" class="mojo-main">
-    <h1 class="visually-hidden"><%= $current %></h1>
-    <div class="mojo-docinfo">
-      <div class="mojo-docpath mojo-text">
-        <%= $is_doc ? 'Document' : 'Module' %>:
-        % my @path;
-        % for my $part (split '/', $module) {
-          <%= '::' if @path =%>
-          % push @path, $part;
-          <%= link_to $part => url_for(module => join('/', @path))->to_abs =%>
+  <div class="mojo-main">
+    <main id="mojo-main">
+      <h1 class="visually-hidden"><%= $current %></h1>
+      <div class="mojo-docinfo">
+        <div class="mojo-docpath mojo-text">
+          <%= $is_doc ? 'Document' : 'Module' %>:
+          % my @path;
+          % for my $part (split '/', $module) {
+            <%= '::' if @path =%>
+            % push @path, $part;
+            <%= link_to $part => url_for(module => join('/', @path))->to_abs =%>
+          % }
+        </div>
+        % if ($parent) {
+          <div class="mojo-text">Parent: <%= link_to $parent => url_for(module => join('/', split('::', $parent))) %></div>
         % }
+        <div class="mojo-doclinks">
+          <a href="https://docs.mojolicious.org#API">API</a>
+          <a href="<%= url_for(module => join('/', @path) . '.txt')->to_abs %>">Source</a>
+          <a href="<%= $cpan %>">CPAN</a>
+        </div>
       </div>
-      % if ($parent) {
-        <div class="mojo-text">Parent: <%= link_to $parent => url_for(module => join('/', split('::', $parent))) %></div>
-      % }
-      <div class="mojo-doclinks">
-        <a href="https://docs.mojolicious.org#API">API</a>
-        <a href="<%= url_for(module => join('/', @path) . '.txt')->to_abs %>">Source</a>
-        <a href="<%= $cpan %>">CPAN</a>
+      <div class="mojo-perldoc mojo-text">
+        %= content 'perldoc'
       </div>
-    </div>
-    <div class="mojo-perldoc mojo-text">
-      %= content 'perldoc'
-    </div>
-  </main>
+    </main>
+    <footer>
+      %= include 'footer', container => 'mojo-docfooter'
+    </footer>
+  </div>
 </div>
-<footer>
-  %= include 'footer', container => 'container-fluid px-3'
-</footer>

@@ -975,41 +975,18 @@ html[data-bs-theme=dark] .shirt-inside { fill: #262c35; }
   font-size: 0.8125rem;
 }
 .mojo-footer > div {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  justify-content: space-between;
   padding-block: 2.5rem;
-}
-.mojo-footer b {
-  color: inherit;
-}
-.mojo-social a {
-  color: inherit;
-  margin: -0.5rem;
-  padding: 0.5rem;
-}
-.mojo-social a:hover {
-  color: var(--mojo-strong);
-}
-.mojo-social {
-  display: flex;
-  gap: 1.125rem;
-}
-.mojo-social svg {
-  display: block;
-  fill: currentColor;
-  height: 1.125rem;
-  width: 1.125rem;
 }
 
 /* Perldoc, code blocks are light in light mode because there are so many */
 html[data-bs-theme=light] .mojo-perldoc {
   --hl-comment: #5f6a75;
-  --hl-keyword: #8a5a00;
-  --hl-string: #1a6b33;
+  --hl-function: #8a5a00;
+  --hl-keyword: #c2410c;
+  --hl-number: #b8305a;
+  --hl-string: #3f7300;
   --hl-text: #1f2328;
+  --hl-variable: #0b6b8f;
 }
 .mojo-perldoc {
   padding-bottom: 4rem;
@@ -1121,6 +1098,9 @@ html[data-bs-theme=light] .mojo-perldoc {
   text-decoration: underline;
   text-decoration-color: var(--mojo-accent);
   text-underline-offset: 0.2em;
+}
+.mojo-docfooter {
+  border-top: 1px solid var(--mojo-border);
 }
 .mojo-docpath {
   color: var(--mojo-muted);
