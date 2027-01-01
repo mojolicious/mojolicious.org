@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark mojobar">
+<nav class="navbar navbar-expand-lg navbar-dark mojobar" aria-label="Main">
   <div class="<%= stash('container') // 'container-fluid column px-0' %>">
     <a href="https://mojolicious.org" class="navbar-brand">
       <img src="<%= url_for '/mojo/logo-white.png' %>" srcset="<%= url_for '/mojo/logo-white-2x.png' %> 2x"
@@ -11,9 +11,9 @@
     <div id="navbarNav" class="collapse navbar-collapse">
       <ul class="navbar-nav me-auto">
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             Documentation
-          </a>
+          </button>
           <div class="dropdown-menu">
             <a class="dropdown-item" href="https://docs.mojolicious.org">Perl <small>Mojolicious</small></a>
             <a class="dropdown-item" href="https://mojolicious.github.io/mojo.js/">JavaScript <small>mojo.js</small></a>
@@ -21,9 +21,9 @@
           </div>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             Community
-          </a>
+          </button>
           <div class="dropdown-menu">
             <a class="dropdown-item" href="https://web.libera.chat/#mojo">IRC</a>
             <a class="dropdown-item" href="https://forum.mojolicious.org">Forum</a>

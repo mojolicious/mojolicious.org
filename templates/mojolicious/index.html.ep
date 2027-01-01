@@ -14,7 +14,7 @@
   % my ($label, $command, $output) = @_;
   <div class="row-axis">
     <div class="row-label"><span><%= $label %></span></div>
-    <pre><span class="prompt">$ </span><b><%= $command %></b><% if ($output) { %><span class="output"><%= "\n$output" %></span><% } %></pre>
+    <pre><span class="prompt" aria-hidden="true">$ </span><b><%= $command %></b><% if ($output) { %><span class="output"><%= "\n$output" %></span><% } %></pre>
     % if (!$output) {
       %= include 'copy', command => $command
     % }
@@ -30,7 +30,7 @@
 <header>
   %= include 'menubar'
 </header>
-<main class="column">
+<main id="mojo-main" class="column">
   <div class="intro">
     <h1>
       % # Little words stay with the next one, a line should not end with them
@@ -187,7 +187,7 @@
     <div class="card-box docs">
       <div>
         <h3><a href="https://docs.mojolicious.org">Perl</a></h3>
-        <ul>
+        <ul role="list">
           <li><a href="<%= $guides %>/Tutorial">Tutorial</a></li>
           <li><a href="<%= $guides %>/Routing">Routing</a></li>
           <li><a href="<%= $guides %>/Rendering">Rendering</a></li>
@@ -206,7 +206,7 @@
         % my $docs = "https://mojolicious.github.io/$repo";
         <div>
           <h3><a href="<%= $docs %>/"><%= $name %></a></h3>
-          <ul>
+          <ul role="list">
             % for my $guide (qw(Introduction Routing Rendering Growing Cookbook)) {
               <li><a href="<%= "$docs/$guide$ext" %>"><%= $guide %></a></li>
             % }

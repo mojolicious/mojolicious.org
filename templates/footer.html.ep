@@ -1,6 +1,6 @@
 <div class="mojo-footer">
   <div class="<%= stash('container') // 'column' %>">
-    <div>
+    <div class="mojo-text">
       &copy; Sebastian Riedel and the
       <a href="https://docs.mojolicious.org/Mojolicious#AUTHORS">Mojolicious contributors</a>.
       <b>Free</b> and <b>Open Source</b>.

@@ -24,5 +24,9 @@
     <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="Mojolicious">
     %= content 'header'
   </head>
-  <body><%= content %></body>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#mojo-main">Skip to content</a>
+    <div id="announcer" class="visually-hidden" role="status"></div>
+    <%= content %>
+  </body>
 </html>

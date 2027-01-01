@@ -1,9 +1,10 @@
 /* The palette is shared with the development pages of the framework */
 html {
-  --mojo-accent: #e8944a;
+  --mojo-accent: #cc7832;
   --mojo-bg: #f6f8fa;
   --mojo-border: #d8dee4;
   --mojo-card: #fff;
+  --mojo-field: #868f99;
   --mojo-line: #e8ecf0;
   --mojo-muted: #5b6570;
   --mojo-navbar: #1f2228;
@@ -23,9 +24,11 @@ html {
 html[data-bs-theme=dark] {
   --bs-body-bg: #1e242d;
   --bs-border-color-translucent: #3a424d;
+  --mojo-accent: #e8944a;
   --mojo-bg: #12161c;
   --mojo-border: #2e3540;
   --mojo-card: #181d25;
+  --mojo-field: #626d7a;
   --mojo-line: #242b35;
   --mojo-muted: #97a1ad;
   --mojo-navbar: #0c0f14;
@@ -87,10 +90,19 @@ pre > code {
   outline: 2px solid #388bfd;
   outline-offset: 2px;
 }
+.skip-link {
+  background-color: var(--mojo-navbar);
+  color: #fff;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  position: absolute;
+  top: 0.5rem;
+  z-index: 1100;
+}
 .mojo-text a {
   color: var(--mojo-strong);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition: text-decoration-color 0.15s;
@@ -385,7 +397,13 @@ html[data-bs-theme=dark] .shooting-star {
 .mojobar .nav-link {
   color: #b6bcc5;
   font-size: 0.9375rem;
+  text-align: start;
   transition: color 0.15s;
+  width: 100%;
+}
+.mojobar .nav-link:focus-visible {
+  box-shadow: none;
+  outline: 2px solid #388bfd;
 }
 .mojobar :is(.nav-link:hover, .nav-link.show) {
   color: #fff;
@@ -439,6 +457,12 @@ html[data-bs-theme=dark] .shooting-star {
   top: 2px;
   transition: transform 0.18s ease;
   width: 16px;
+}
+/* Easier to hit than it looks */
+.theme-toggle::after {
+  content: '';
+  inset: -0.5rem;
+  position: absolute;
 }
 .theme-toggle:is(:hover, :focus-visible) {
   border-color: #959ca8;
@@ -702,6 +726,7 @@ html[data-bs-theme=dark] .tape-hole { fill: #4a3018; }
 }
 /* Always dark, just like a terminal */
 .panel {
+  --mojo-accent: #e8944a;
   --mojo-line: var(--mojo-panel-line);
   --mojo-muted: #97a1ad;
   --mojo-strong: #eef2f6;
@@ -779,7 +804,7 @@ html[data-bs-theme=dark] .panel {
   font-weight: inherit;
 }
 .prompt {
-  color: #6f7a87;
+  color: #8b95a1;
   user-select: none;
 }
 .output {
@@ -960,11 +985,12 @@ html[data-bs-theme=dark] .shirt-inside { fill: #262c35; }
 .mojo-footer b {
   color: inherit;
 }
-.mojo-footer a {
+.mojo-social a {
   color: inherit;
-  text-decoration: none;
+  margin: -0.5rem;
+  padding: 0.5rem;
 }
-.mojo-footer a:hover {
+.mojo-social a:hover {
   color: var(--mojo-strong);
 }
 .mojo-social {
@@ -1076,7 +1102,7 @@ html[data-bs-theme=light] .mojo-perldoc {
   transition: opacity 0.15s;
   width: 1.1em;
 }
-.mojo-perldoc :is(h1, h2, h3, h4):hover .permalink, .permalink:focus-visible {
+.mojo-perldoc :is(h1, h2, h3, h4):hover .permalink {
   opacity: 1;
 }
 .mojo-docinfo {
@@ -1087,11 +1113,11 @@ html[data-bs-theme=light] .mojo-perldoc {
   gap: 0.25rem 1.5rem;
   padding: 1rem 0 0.75rem;
 }
-.mojo-docinfo a {
+.mojo-doclinks a {
   color: var(--mojo-strong);
   text-decoration: none;
 }
-.mojo-docinfo a:hover {
+.mojo-doclinks a:hover {
   text-decoration: underline;
   text-decoration-color: var(--mojo-accent);
   text-underline-offset: 0.2em;
@@ -1128,14 +1154,14 @@ html[data-bs-theme=light] .mojo-perldoc {
   color: inherit;
   font-weight: 600;
 }
-.mojo-scroll :is(a:hover, .active, [aria-current]) {
+.mojo-scroll :is(a:hover, [aria-current]) {
   color: var(--mojo-strong);
 }
 .mojo-sidebar nav li a, .mojo-outline li li a {
   border-left: 1px solid var(--mojo-border);
   padding-left: 0.875rem;
 }
-.mojo-sidebar nav a[aria-current], .mojo-outline li li a.active {
+.mojo-sidebar nav a[aria-current], .mojo-outline li li a[aria-current] {
   border-left-color: var(--mojo-accent);
   box-shadow: inset 1px 0 var(--mojo-accent);
 }
@@ -1189,7 +1215,7 @@ html[data-bs-theme=light] .mojo-perldoc {
 }
 .mojo-search input {
   background-color: var(--mojo-card);
-  border: 1px solid var(--mojo-border);
+  border: 1px solid var(--mojo-field);
   border-radius: 0.375rem;
   color: var(--mojo-text);
   font-size: 0.875rem;
@@ -1386,5 +1412,25 @@ html[data-bs-theme=light] .mojo-perldoc {
   *, ::before, ::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+/* High contrast themes replace all colors, and with them everything we only say with a color */
+@media (forced-colors: active) {
+  .lang-tabs button[aria-pressed=false] {
+    border-bottom-width: 0;
+  }
+  .lang-tabs button[aria-pressed=true] {
+    border-bottom-color: Highlight;
+  }
+  /* White images need their dark background */
+  .mojobar :is(.navbar-brand, .navbar-toggler) {
+    background-color: var(--mojo-navbar);
+    forced-color-adjust: none;
+  }
+  .theme-toggle::before {
+    background-color: ButtonText;
+  }
+  .mojo-sidebar nav a[aria-current], .mojo-outline li li a[aria-current] {
+    border-left: 4px solid Highlight;
   }
 }

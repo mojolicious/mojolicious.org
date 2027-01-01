@@ -76,6 +76,9 @@ hljs.highlightAll();
 
 const root = document.documentElement;
 
+// Tells screen readers about changes that can only be seen
+const announcer = document.querySelector('#announcer');
+
 // The frontpage and documentation are on different domains, but share preferences
 function setCookie(name, value) {
   const domain = /(^|\.)mojolicious\.org$/.test(location.hostname) ? '; domain=mojolicious.org' : '';
@@ -134,7 +137,11 @@ for (const button of document.querySelectorAll('.copy')) {
   button.addEventListener('click', async () => {
     await navigator.clipboard.writeText(button.dataset.copy);
     button.classList.add('copied');
-    setTimeout(() => button.classList.remove('copied'), 1500);
+    announcer.textContent = 'Copied';
+    setTimeout(() => {
+      button.classList.remove('copied');
+      announcer.textContent = '';
+    }, 1500);
   });
 }
 
@@ -221,8 +228,8 @@ if (links.length > 0) {
   const update = () => {
     const section = sections.find(section => section.target.getBoundingClientRect().top <= 63) ?? sections.at(-1);
     if (section === undefined || section === current) return;
-    current?.link.classList.remove('active');
-    section.link.classList.add('active');
+    current?.link.removeAttribute('aria-current');
+    section.link.setAttribute('aria-current', 'location');
     reveal(section.link);
     current = section;
   };
@@ -258,6 +265,7 @@ if (search !== null) {
     search.classList.toggle('searching', terms.length > 0);
     results.replaceChildren();
     status.textContent = '';
+    announcer.textContent = '';
     if (terms.length === 0) return;
     if (entries === null) {
       status.textContent = failed ? 'Search is not available right now' : 'Loading';
@@ -266,6 +274,7 @@ if (search !== null) {
 
     const found = find(terms);
     if (found.length === 0) status.textContent = 'No results';
+    else announcer.textContent = `Results shown: ${found.length}`;
     for (const {module, text, url, isHeading} of found) {
       const link = document.createElement('a');
       link.href = url;

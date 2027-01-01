@@ -166,8 +166,13 @@ sub _html ($c, $src, $mod_path) {
     push @parts, [] if $e->tag eq 'h1' || !@parts;
     my $link = Mojo::URL->new->fragment($e->{id});
     push @{$parts[-1]}, $text, $link;
-    my $permalink = $c->link_to('#' => $link, class => 'permalink');
+
+    # The outline has the same links for keyboards and screen readers
+    my $permalink = $c->link_to('#' => $link, class => 'permalink', tabindex => -1, 'aria-hidden' => 'true');
     $e->content($permalink . $c->link_to($text => $toc));
+
+    # The name of the module is the only top level heading
+    $e->attr('aria-level' => substr($e->tag, 1) + 1);
   }
 
   # Try to find a title

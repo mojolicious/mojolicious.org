@@ -4,7 +4,7 @@
   %= include 'menubar', container => 'container-fluid px-3'
 </header>
 <div class="mojo-layout">
-  <aside class="mojo-sidebar">
+  <aside class="mojo-sidebar" aria-label="Pages and search">
     <button class="mojo-fold d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mojo-pages"
       aria-controls="mojo-pages" aria-expanded="false">Pages and search</button>
     <div id="mojo-pages" class="mojo-scroll collapse d-md-block">
@@ -12,7 +12,7 @@
         <input type="search" placeholder="Search" aria-label="Search modules, methods and sections" autocomplete="off"
           spellcheck="false">
         <div role="status"></div>
-        <ul></ul>
+        <ul role="list"></ul>
       </form>
       <nav aria-label="Documentation">
         % my $current = $module =~ s!/!::!gr;
@@ -36,10 +36,10 @@
       <div class="mojo-version">v<%= $Mojolicious::VERSION %></div>
     </div>
   </aside>
-  <aside class="mojo-outline">
+  <nav class="mojo-outline" aria-label="On this page">
     <button class="mojo-fold d-xl-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mojo-sections"
       aria-controls="mojo-sections" aria-expanded="false">On this page</button>
-    <nav id="mojo-sections" class="mojo-scroll collapse d-xl-block" aria-label="On this page">
+    <div id="mojo-sections" class="mojo-scroll collapse d-xl-block">
       <div class="mojo-outline-title d-none d-xl-block">On this page</div>
       <ul>
         % for my $part (@$parts) {
@@ -56,12 +56,13 @@
           </li>
         % }
       </ul>
-    </nav>
-  </aside>
+    </div>
+  </nav>
   <template id="copy-button"><%= include 'copy', command => '' %></template>
-  <main class="mojo-main">
+  <main id="mojo-main" class="mojo-main">
+    <h1 class="visually-hidden"><%= $current %></h1>
     <div class="mojo-docinfo">
-      <div class="mojo-docpath">
+      <div class="mojo-docpath mojo-text">
         <%= $is_doc ? 'Document' : 'Module' %>:
         % my @path;
         % for my $part (split '/', $module) {
@@ -71,7 +72,7 @@
         % }
       </div>
       % if ($parent) {
-        <div>Parent: <%= link_to $parent => url_for(module => join('/', split('::', $parent))) %></div>
+        <div class="mojo-text">Parent: <%= link_to $parent => url_for(module => join('/', split('::', $parent))) %></div>
       % }
       <div class="mojo-doclinks">
         <a href="https://docs.mojolicious.org#API">API</a>

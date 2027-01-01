@@ -56,6 +56,22 @@ subtest 'Perldoc' => sub {
   };
 };
 
+subtest 'Accessibility' => sub {
+  for my $page (['/', 'mojolicious.org'], ['/Mojolicious/Guides/Tutorial', 'docs.mojolicious.org']) {
+    my ($path, $host) = @$page;
+    $t->get_ok($path => {Host => $host})
+      ->status_is(200)
+      ->element_exists('body > a.skip-link:first-child[href="#mojo-main"]')
+      ->element_exists('main#mojo-main')
+      ->element_exists('#announcer[role=status]')
+      ->element_count_is('h1:not([aria-level])', 1);
+  }
+  $t->text_is('main > h1' => 'Mojolicious::Guides::Tutorial')
+    ->element_exists('h1#TUTORIAL[aria-level="2"]')
+    ->element_exists('h2#Hello-World[aria-level="3"]')
+    ->element_exists('h2#Hello-World .permalink[tabindex="-1"][aria-hidden=true]');
+};
+
 subtest 'Perldoc search' => sub {
   $t->get_ok('/search.json' => {Host => 'docs.mojolicious.org'})->status_is(200)->content_type_like(qr/json/);
   my %index = map { shift(@$_) => $_ } @{$t->tx->res->json};
