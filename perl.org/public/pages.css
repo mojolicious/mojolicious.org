@@ -11,6 +11,11 @@
   pointer-events: auto;
 }
 
+/* Camels and dunes stay together with the sun, no matter how wide the window is */
+.view {
+  translate: round(var(--screen) * 0.78, 1px);
+}
+
 h1 {
   font-size: clamp(2rem, 1.5rem + 2vw, 2.5rem);
   line-height: 1.15;

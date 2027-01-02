@@ -1,5 +1,9 @@
-%# Only a low strip of desert, so the front page stays special
+%# A quiet strip of desert, so the front page stays special
 <svg class="scene" aria-hidden="true">
+  <defs>
+    %= include 'stars'
+  </defs>
+
   %# The background of the page can flicker in some browsers, so the picture brings its own sky
   <rect class="sky-0" width="100%" height="100%"/>
   <g class="ground">
@@ -8,12 +12,25 @@
       %= fade('sky-2', 58, 8)
       %= fade('sky-3', 50, 8)
       %= fade('sky-4', 42, 8)
+      <g class="stars">
+        <rect class="stars-side" y="-400" height="400" fill="url(#stars)"/>
+        <rect class="stars-side stars-right" y="-400" height="400" fill="url(#stars)"/>
+        <rect class="stars-low" y="-66" width="100%" height="18" fill="url(#stars)"/>
+      </g>
       <g class="orbit">
         <g class="sun theme" transform="translate(-21 -68)"><%= sprite('sun') %></g>
         <g class="moon theme" transform="translate(-21 -68)"><%= sprite('moon') %></g>
       </g>
-      %= dunes('trail')
-      %= dunes('near')
+
+      %# A mother and her calf, nothing moves here so it is easier to read
+      <g class="view">
+        <g transform="translate(-333)">
+          <svg x="252" y="-46" width="22" height="18"><%= sprite('standing') %></svg>
+          <svg x="277" y="-42" width="15" height="14"><%= sprite('calf-standing') %></svg>
+          %= dunes('long-trail')
+          %= dunes('long-near')
+        </g>
+      </g>
       %= fade('shore-1', 10, 6)
       %= fade('shore-2', 5, 6)
       %= fade('shore-3', 0, 5)

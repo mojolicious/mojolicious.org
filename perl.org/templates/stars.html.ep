@@ -1,0 +1,7 @@
+<pattern id="stars" width="170" height="110" patternUnits="userSpaceOnUse">
+  % my @stars = ([6, 8], [29, 71], [44, 24], [67, 98], [81, 44], [103, 9], [118, 80], [131, 31], [149, 62], [163, 103]);
+  % for my $i (0 .. $#stars) {
+    <rect class="star<%= $i % 3 ? ' star-faint' : '' %>" x="<%= $stars[$i][0] %>" y="<%= $stars[$i][1] %>" width="1"
+      height="1"/>
+  % }
+</pattern>

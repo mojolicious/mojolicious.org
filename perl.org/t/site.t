@@ -13,7 +13,10 @@ subtest 'Frontpage' => sub {
 
 subtest 'Community' => sub {
   $t->get_ok('/community')->status_is(200)->text_is('h1', 'Community')->text_is('nav [aria-current]', 'Community');
-  $t->element_exists('.scene .moon.theme')->element_exists_not('.walker')->element_exists('.page .quick');
+  $t->element_exists('.scene .moon.theme')
+    ->element_exists('.scene .view')
+    ->element_exists_not('.walker')
+    ->element_exists('.page .quick');
 };
 
 subtest 'Accessibility' => sub {

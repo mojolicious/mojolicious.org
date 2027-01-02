@@ -11,7 +11,21 @@ my %DUNES = (
     {base => 57, width => 410, crests => [[52, 9, 46, 80], [168, 13, 70, 90], [262, 7, 40, 60], [345, 11, 60, 70]]},
   mid   => {base => 41, width => 370, crests => [[70, 17, 62, 100], [196, 10, 50, 70], [292, 20, 74, 84]]},
   trail => {base => 29, width => 330, crests => [[88, 6, 84, 96], [236, 8, 90, 100]]},
-  near  => {base => 17, width => 460, crests => [[20, 7, 70, 70], [176, 10, 70, 90], [366, 8, 64, 80]]}
+  near  => {base => 17, width => 460, crests => [[20, 7, 70, 70], [176, 10, 70, 90], [366, 8, 64, 80]]},
+
+  # There is less to see on the other pages, so these take longer to repeat
+  'long-trail' => {
+    base   => 29,
+    color  => 'trail',
+    width  => 660,
+    crests => [[140, 12, 76, 86], [356, 6, 56, 70], [478, 14, 92, 80], [604, 5, 46, 56]]
+  },
+  'long-near' => {
+    base   => 17,
+    color  => 'near',
+    width  => 790,
+    crests => [[44, 5, 60, 84], [226, 9, 96, 120], [400, 5, 50, 66], [560, 11, 104, 90], [700, 6, 56, 70]]
+  }
 );
 
 # Order in which the pixels of a 4x4 tile are filled
@@ -40,6 +54,7 @@ sub _climb ($name, $start, $left, $right) {
 sub _dunes ($name, $dune) {
   my @surface = _surface($dune);
   my ($width, $height) = ($dune->{width}, max @surface);
+  my $color = $dune->{color} // $name;
 
   my $path = "M0,$height" . join('', map { 'V' . ($height - $surface[$_]) . 'h1' } 0 .. $#surface) . "V${height}Z";
 
@@ -77,9 +92,9 @@ sub _dunes ($name, $dune) {
 
   return <<~EOF;
     <pattern id="$name" y="-$height" width="$width" height="$height" patternUnits="userSpaceOnUse">
-      <path class="$name" d="$path"/>
-      <path class="$name-shade" d="@{[_runs($pixels{shade})]}"/>
-      <path class="$name-light" d="@{[_runs($pixels{light})]}"/>
+      <path class="$color" d="$path"/>
+      <path class="$color-shade" d="@{[_runs($pixels{shade})]}"/>
+      <path class="$color-light" d="@{[_runs($pixels{light})]}"/>
     </pattern>
     <rect x="-1000" y="-$height" width="4000" height="$height" fill="url(#$name)"/>
     EOF
