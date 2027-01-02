@@ -1,0 +1,23 @@
+%# Only a low strip of desert, so the front page stays special
+<svg class="scene" aria-hidden="true">
+  %# The background of the page can flicker in some browsers, so the picture brings its own sky
+  <rect class="sky-0" width="100%" height="100%"/>
+  <g class="ground">
+    <g transform="scale(3)">
+      %= fade('sky-1', 66, 8)
+      %= fade('sky-2', 58, 8)
+      %= fade('sky-3', 50, 8)
+      %= fade('sky-4', 42, 8)
+      <g class="orbit">
+        <g class="sun theme" transform="translate(-21 -68)"><%= sprite('sun') %></g>
+        <g class="moon theme" transform="translate(-21 -68)"><%= sprite('moon') %></g>
+      </g>
+      %= dunes('trail')
+      %= dunes('near')
+      %= fade('shore-1', 10, 6)
+      %= fade('shore-2', 5, 6)
+      %= fade('shore-3', 0, 5)
+      %= fade('paper', -4, 4)
+    </g>
+  </g>
+</svg>

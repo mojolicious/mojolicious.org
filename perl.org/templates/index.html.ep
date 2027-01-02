@@ -1,4 +1,5 @@
-% layout 'default';
+% layout 'default', title => 'The Perl Programming Language',
+%   description => 'Write it today, run it for decades. Perl is the programming language for code that lasts.';
 % my $terminal = begin
   % my ($label, $command, $output) = @_;
   <div class="row-label"><%= $label %></div>
@@ -13,6 +14,7 @@
   % }
 % end
 % content_for hero => begin
+  %= include 'scene'
   <div class="hero column">
     <div class="intro">
       <h1>Write it today. <span>Run it for decades.</span></h1>
@@ -96,7 +98,7 @@
     <a href="https://perldoc.perl.org/perlintro"><b>Introduction</b> A quick tour of the language for beginners.</a>
     <a href="https://perldoc.perl.org"><b>Documentation</b> Tutorials and the language reference.</a>
     <a href="https://metacpan.org"><b>Modules</b> Search CPAN, the archive of Perl libraries.</a>
-    <a href="https://www.perl.org/community.html"><b>Community</b> Mailing lists, chat and user groups.</a>
+    <a href="/community"><b>Community</b> Mailing lists, chat and user groups.</a>
     <a href="https://www.perl.org/events.html"><b>Events</b> Conferences and local meetings.</a>
     <a href="https://www.perl.org/contribute.html"><b>Contribute</b> Report bugs and help with development.</a>
   </div>

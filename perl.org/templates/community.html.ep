@@ -1,0 +1,95 @@
+% layout 'default', title => 'Community - Perl',
+%   description => "One of Perl's biggest strengths is its community";
+% content_for head => begin
+  %= style 'pages.css'
+% end
+% content_for hero => begin
+  %= include 'strip'
+  <div class="title column">
+    <h1>Community</h1>
+    <p>One of Perl's biggest strengths is its community</p>
+  </div>
+% end
+% content_for tip => begin
+  <p class="tip">Perl -- Because life's too short to code without punctuation.</p>
+% end
+
+%# The text comes from the current website
+<div class="page">
+  <div class="row row-height">
+    <div class="col-12 col-md-4">
+      <h3>Local Communities</h3>
+      <p>
+        <a href="http://www.pm.org/">Perl Mongers</a> - find your local Perl group from over 230 groups world wide
+      </p>
+    </div>
+    <div class="col-12 col-md-4">
+      <h3>Events</h3>
+      <p>
+        <a href="https://www.perl.org/events.html">Events</a> - Perl conferences, hackathons and workshops and local groups around the world
+      </p>
+    </div>
+    <div class="col-12 col-md-4">
+      <h3>Mail Lists</h3>
+      <p>
+          <a href="http://lists.perl.org/">lists.perl.org</a> has information on all the Perl mailing lists you can join.  If you're just starting, you probably want to join <a href="http://learn.perl.org/faq/beginners.html">perl-beginners</a>.
+      </p>
+    </div>
+    <div class="col-12 col-md-4">
+      <h3>Community Sites</h3>
+      <ul class="list-unstyled">
+          <li>
+              <a href="https://www.perl.org/">Perl.org</a> - You are here
+          </li>
+          <li>
+              <a href="http://blogs.perl.org/">blogs.perl.org</a> - Personal Perl blogs
+          </li>
+          <li>
+              <a href="https://www.perlmonks.com/">PerlMonks</a> - A community committed to sharing Perl knowledge and coding tips. The site contains questions and answers, useful snippets, and a library of code
+          </li>
+          <li>
+              <a href="https://perl.theplanetarium.org/">Planet Perl</a> - an aggregation of selected Perl blogs
+          </li>
+      </ul>
+    </div>
+    <div class="col-12 col-md-4">
+      <h3>Chat</h3>
+      <p><a href="http://www.irchelp.org/">IRC</a> (Internet Relay Chat) enables communities to
+         gather in 'channels' on-line and chat in real-time.  It's a great place
+         to get help if you're polite and ask
+         <a href="http://catb.org/~esr/faqs/smart-questions.html">smart questions</a>.
+         </p>
+      <ul class="list-unstyled">
+          <li>
+              <a href="http://www.irc.perl.org">irc.perl.org</a> (<a href="http://www.irc.perl.org/channels.html">channel list</a>)
+          </li>
+          <li>
+              <a href="https://web.libera.chat/#perl">#perl on libera.chat</a>
+          </li>
+      </ul>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <h3>Organizations</h3>
+      <ul class="list-unstyled">
+          <li>
+              <a href="http://www.perlfoundation.org/">The Perl Foundation</a>
+              - dedicated to the advancement of the Perl programming language through open discussion, collaboration, design, and code
+          </li>
+          <li>
+              <a href="http://japan.perlassociation.org/">Japan Perl Association</a> - organizes YAPC::Japan and supports Perl projects, community and businesses in Japan
+          </li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="quick row">
+    <div class="col-12 col-md-4">
+      <h4>Related sites</h4>
+      <ul class="list-unstyled">
+        <li><a href="http://www.pm.org/">Perl Mongers</a></li>
+        <li><a href="http://www.perlmonks.com/">Perl Monks</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>

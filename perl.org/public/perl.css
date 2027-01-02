@@ -39,6 +39,9 @@
   --near: #e2ae78;
   --near-shade: #cc8e5f;
   --near-light: #efc594;
+  --shore-1: #e8c094;
+  --shore-2: #efd1ae;
+  --shore-3: #f6e4cf;
 
   /* Everybody who lives there */
   --camel: #7b4a2b;
@@ -107,6 +110,9 @@
   --near: #1c1a36;
   --near-shade: #161529;
   --near-light: #2b2850;
+  --shore-1: #1a1832;
+  --shore-2: #17152b;
+  --shore-3: #141325;
 
   /* Everybody who lives there */
   --camel: #0e0d1b;
@@ -265,7 +271,7 @@ main {
 }
 
 .ground {
-  translate: 0 round(up, 100%, 1px);
+  translate: 0 calc(round(up, 100%, 1px) - 24px);
 }
 
 svg:has([class^=px-]) {
@@ -293,6 +299,9 @@ svg:has([class^=px-]) {
 path.near { fill: var(--near); }
 .near-shade { fill: var(--near-shade); }
 .near-light { fill: var(--near-light); }
+.shore-1 { fill: var(--shore-1); }
+.shore-2 { fill: var(--shore-2); }
+.shore-3 { fill: var(--shore-3); }
 .paper { fill: var(--paper); }
 
 .px-a { fill: var(--dust); }
@@ -628,7 +637,7 @@ nav a:hover {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2.5rem;
   align-items: start;
-  padding: clamp(1.5rem, 4vw, 2.75rem) 0 342px;
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 366px;
 }
 
 .intro {
@@ -722,7 +731,7 @@ h2 + p {
 }
 
 /* Made from the same pixels as the desert, with two steps in every corner */
-.panel, .links {
+.panel, .links, .quick {
   position: relative;
   border: 3px solid var(--panel-rim);
   background: var(--panel);
@@ -736,7 +745,7 @@ h2 + p {
 }
 
 /* The inner step of every corner, and a thicker lower edge */
-.panel::after, .links::after {
+.panel::after, .links::after, .quick::after {
   position: absolute;
   inset: 0;
   background:

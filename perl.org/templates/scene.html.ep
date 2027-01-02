@@ -1,4 +1,4 @@
-%# Everything is drawn in pixels that are 3px wide, and measured up from the bottom edge
+%# Everything is drawn in pixels that are 3px wide, and measured up from a line 8 pixels above the bottom edge
 <svg class="scene" aria-hidden="true">
   <style><%= climb('climb', -24, 3, 14) %></style>
   <defs>
@@ -90,7 +90,11 @@
         <g class="fire" transform="translate(315 -21)"><%= $frames->('fire', 7, 6, 3) %></g>
         <g class="water" transform="translate(248 -22)"><%= $frames->('pool', 62, 11, 2) %></g>
       </g>
-      %= fade('paper', 10, 10)
+      %# The sand gets paler in small steps below the oasis, so it does not end with a hard edge
+      %= fade('shore-1', 10, 6)
+      %= fade('shore-2', 5, 6)
+      %= fade('shore-3', 0, 5)
+      %= fade('paper', -4, 4)
     </g>
   </g>
 </svg>

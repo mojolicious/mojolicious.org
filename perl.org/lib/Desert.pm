@@ -92,11 +92,11 @@ sub _fade ($name, $y, $rows) {
     $pixels{$row}{$_} = 1 for grep { _bayer($_, $row) < ($row + 0.5) * 16 / $rows } 0 .. 3;
   }
   return <<~EOF;
-    <pattern id="fade-$name" y="-$y" width="4" height="$rows" patternUnits="userSpaceOnUse">
+    <pattern id="fade-$name" y="@{[-$y]}" width="4" height="$rows" patternUnits="userSpaceOnUse">
       <path class="$name" d="@{[_runs(\%pixels)]}"/>
     </pattern>
-    <rect y="-$y" width="100%" height="$rows" fill="url(#fade-$name)"/>
-    <rect class="$name" y="@{[$rows - $y]}" width="100%" height="@{[$y - $rows]}"/>
+    <rect y="@{[-$y]}" width="100%" height="$rows" fill="url(#fade-$name)"/>
+    <rect class="$name" y="@{[$rows - $y]}" width="100%" height="100%"/>
     EOF
 }
 

@@ -11,6 +11,11 @@ subtest 'Frontpage' => sub {
   $t->element_exists('.steps .copy[data-command="perl -v"]');
 };
 
+subtest 'Community' => sub {
+  $t->get_ok('/community')->status_is(200)->text_is('h1', 'Community')->text_is('nav [aria-current]', 'Community');
+  $t->element_exists('.scene .moon.theme')->element_exists_not('.walker')->element_exists('.page .quick');
+};
+
 subtest 'Accessibility' => sub {
   $t->get_ok('/')->status_is(200)->element_exists($_)
     for 'body > header nav', 'main h1', '.example pre[tabindex="0"][aria-label]', '.steps[role=list]', '[role=status]';
@@ -47,7 +52,7 @@ subtest 'Example' => sub {
 };
 
 subtest 'Assets' => sub {
-  my $dom = $t->get_ok('/')->tx->res->dom;
+  my $dom = $t->get_ok('/community')->tx->res->dom;
   like $dom->at('link[rel=stylesheet]')->{href}, qr!^/perl\.css\?v=\w{32}$!, 'address depends on the content';
   $t->get_ok($_)->status_is(200) for map { $_->{href} // $_->{src} } $dom->find('link[href], img[src]')->each;
 };
