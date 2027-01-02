@@ -51,7 +51,7 @@
   <body>
     <header class="column">
       <a class="logo" href="/">
-        <svg width="44" height="36" viewBox="0 0 22 18" aria-hidden="true"><%= sprite('camel') %></svg>
+        <svg width="44" height="36" viewBox="0 0 22 18" aria-hidden="true"><%= sprite('standing') %></svg>
         Perl
       </a>
       <nav>

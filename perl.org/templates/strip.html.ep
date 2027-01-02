@@ -25,8 +25,8 @@
       %# A mother and her calf, nothing moves here so it is easier to read
       <g class="view">
         <g transform="translate(-333)">
-          <svg x="252" y="-46" width="22" height="18"><%= sprite('standing') %></svg>
-          <svg x="277" y="-42" width="15" height="14"><%= sprite('calf-standing') %></svg>
+          <svg x="252" y="-47" width="22" height="18"><%= sprite('standing') %></svg>
+          <svg x="277" y="-43" width="15" height="14"><%= sprite('calf-standing') %></svg>
           %= dunes('long-trail')
           %= dunes('long-near')
         </g>

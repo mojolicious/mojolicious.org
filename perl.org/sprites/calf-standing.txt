@@ -7,8 +7,8 @@ bbbbb..........
 ....bbbbbbbbbb.
 ....bbbbbbbbb.b
 .....bbdddbbb..
-.....bd...bd...
+.....bbd..bbd..
 .....b.d..b.d..
 .....b.d..b.d..
 .....b.d..b.d..
-....bb.d.bb.d..
+....bbdd.bbdd..
