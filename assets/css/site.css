@@ -119,8 +119,7 @@ pre > code {
 
 /* The language is picked once for the whole page */
 html[data-lang=perl] .lang:not(.lang-perl),
-html[data-lang=javascript] .lang:not(.lang-javascript),
-html[data-lang=python] .lang:not(.lang-python) {
+html[data-lang=javascript] .lang:not(.lang-javascript) {
   display: none;
 }
 .lang-tabs {
@@ -142,13 +141,11 @@ html[data-lang=python] .lang:not(.lang-python) {
 }
 .lang-tabs button:hover,
 html[data-lang=perl] [data-set-lang=perl],
-html[data-lang=javascript] [data-set-lang=javascript],
-html[data-lang=python] [data-set-lang=python] {
+html[data-lang=javascript] [data-set-lang=javascript] {
   color: var(--mojo-strong);
 }
 html[data-lang=perl] [data-set-lang=perl],
-html[data-lang=javascript] [data-set-lang=javascript],
-html[data-lang=python] [data-set-lang=python] {
+html[data-lang=javascript] [data-set-lang=javascript] {
   border-bottom-color: var(--mojo-accent);
 }
 
@@ -849,7 +846,7 @@ html[data-bs-theme=dark] .panel {
 .docs {
   display: grid;
   font-size: 0.9375rem;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
 }
 .docs > div {
   padding: 1.125rem var(--mojo-pad) 1rem;

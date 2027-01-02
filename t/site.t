@@ -10,10 +10,9 @@ my $t    = Test::Mojo->new($home->child('mojolicious.pl'));
 subtest 'Frontpage' => sub {
   $t->get_ok('/')->status_is(200)->content_unlike(qr/mojojs\.org/);
   $t->text_like(".panel .lang-$_->[0] code.language-$_->[0]", $_->[1])
-    for [perl => qr/^use Mojolicious::Lite;/], [javascript => qr/I ♥ Mojolicious!/], [python => qr/^from mojolicious/];
+    for [perl => qr/^use Mojolicious::Lite;/], [javascript => qr/I ♥ Mojolicious!/];
   $t->element_exists(qq{.docs a[href="$_"]})
-    for 'https://docs.mojolicious.org', 'https://mojolicious.github.io/mojo.js/',
-    'https://mojolicious.github.io/mojo.py/';
+    for 'https://docs.mojolicious.org', 'https://mojolicious.github.io/mojo.js/';
 };
 
 subtest 'Assets' => sub {

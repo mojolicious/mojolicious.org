@@ -1,5 +1,4 @@
 <div class="lang-tabs" role="group" aria-label="Programming language">
   <button type="button" data-set-lang="perl" aria-pressed="true">Perl</button>
   <button type="button" data-set-lang="javascript" aria-pressed="false">JavaScript</button>
-  <button type="button" data-set-lang="python" aria-pressed="false">Python</button>
 </div>

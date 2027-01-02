@@ -1,7 +1,7 @@
 % layout 'mojolicious';
 % content_for header => begin
   <meta name="description"
-    content="Mojolicious is a family of real-time web frameworks for Perl, JavaScript and Python.">
+    content="Mojolicious is a family of real-time web frameworks for Perl and JavaScript.">
 % end
 % my $code = begin
   % my ($language, $file, $step) = @_;
@@ -37,8 +37,8 @@
       %= fortune =~ tr/'/’/r =~ s/\b(an?|for|in|my|of|the|to) /$1\x{a0}/gr
     </h1>
     <p class="lead">
-      Mojolicious is a family of <span class="text-nowrap">real-time</span> web frameworks for Perl, JavaScript and
-      Python. Start with a single file, and let it grow into a well-structured web application.
+      Mojolicious is a family of <span class="text-nowrap">real-time</span> web frameworks for Perl and JavaScript.
+      Start with a single file, and let it grow into a well-structured web application.
     </p>
   </div>
 
@@ -51,10 +51,6 @@
     </p>
     <p class="lang lang-javascript">
       Four lines are a whole web application. All you need is Node.js 22.19 or newer.
-    </p>
-    <p class="lang lang-python">
-      Four lines are a whole web application. All you need is Python 3.12 or newer. APIs can still change until the 1.0
-      release.
     </p>
     <div class="panel">
       %= include 'langtabs'
@@ -70,12 +66,6 @@
         <li><%= $terminal->('Run', 'node hello.mjs server', 'Web application available at http://0.0.0.0:3000/') %></li>
         <li><%= $terminal->('Test', 'curl http://127.0.0.1:3000/', 'I ♥ Mojolicious!') %></li>
       </ol>
-      <ol class="steps lang lang-python" role="list">
-        <li><%= $terminal->('Install', 'pip install mojolicious') %></li>
-        <li><%= $code->(python => 'hello.py', 'Write') %></li>
-        <li><%= $terminal->('Run', 'python hello.py server', 'Web application available at http://127.0.0.1:3000/') %></li>
-        <li><%= $terminal->('Test', 'curl http://127.0.0.1:3000/', 'I ♥ Mojolicious!') %></li>
-      </ol>
     </div>
   </section>
 
@@ -86,7 +76,6 @@
       A web page, a WebSocket, an HTTP client and an HTML parser, all in one file. Once it gets too big for that, you can
       <a class="lang lang-perl" href="https://docs.mojolicious.org/Mojolicious/Guides/Growing#Differences">grow it</a>
       <a class="lang lang-javascript" href="https://mojolicious.github.io/mojo.js/Growing">grow it</a>
-      <a class="lang lang-python" href="https://mojolicious.github.io/mojo.py/Growing.html">grow it</a>
       into a Model-View-Controller application. And we want code to be a pleasure to read, no matter who, or what, wrote
       it.
     </p>
@@ -94,7 +83,6 @@
       %= include 'langtabs'
       <div class="lang lang-perl"><%= $code->(perl => 'title.pl') %></div>
       <div class="lang lang-javascript"><%= $code->(javascript => 'title.mjs') %></div>
-      <div class="lang lang-python"><%= $code->(python => 'title.py') %></div>
     </div>
   </section>
 
@@ -138,23 +126,18 @@
           <dd class="lang lang-perl">Embedded Perl, with very little syntax to learn.</dd>
           <dd class="lang lang-javascript">Embedded JavaScript, also available on its own as
             <a href="https://www.npmjs.com/package/@mojojs/template">@mojojs/template</a>.</dd>
-          <dd class="lang lang-python"><a href="https://jinja.palletsprojects.com">Jinja2</a>, which you probably know
-            already.</dd>
         </div>
         <div class="row-axis">
           <dt>Server</dt>
           <dd class="lang lang-perl">Built-in non-blocking web server with pre-forking and hot deployment. CGI and
             <a href="https://plackperl.org">PSGI</a> are detected automatically.</dd>
           <dd class="lang lang-javascript">Built-in web server with cluster mode, and CGI detection.</dd>
-          <dd class="lang lang-python">Every application is an <a href="https://asgi.readthedocs.io">ASGI</a> application,
-            and any ASGI application can be mounted into yours.</dd>
         </div>
         <div class="row-axis">
           <dt>Code</dt>
           <dd class="lang lang-perl">Object-oriented pure Perl, with no hidden magic and no dependencies.</dd>
           <dd class="lang lang-javascript">Written in <a href="https://www.typescriptlang.org">TypeScript</a>, with very
             few dependencies, to avoid supply chain attacks.</dd>
-          <dd class="lang lang-python">Fully typed and async, with only mature and widely used dependencies.</dd>
         </div>
         <div class="row-axis">
           <dt>Ecosystem</dt>
@@ -165,7 +148,6 @@
           <dd class="lang lang-javascript">Spin-off projects like
             <a href="https://www.npmjs.com/package/@mojojs/dom">@mojojs/dom</a> and
             <a href="https://www.npmjs.com/package/@mojojs/pg">@mojojs/pg</a> work in any Node.js application.</dd>
-          <dd class="lang lang-python">Plays nice with the tools you already use, from type checkers to ASGI servers.</dd>
         </div>
         <div class="row-axis lang lang-perl">
           <dt>AI agents</dt>
@@ -201,29 +183,21 @@
           <a href="<%= $github %>/mojo/blob/main/Changes">Changes</a>
         </p>
       </div>
-      % for my $port (['JavaScript', 'mojo.js', '', 'api/', 'changelog'], ['Python', 'mojo.py', '.html', 'api.html', 'changelog.html']) {
-        % my ($name, $repo, $ext, $api, $changes) = @$port;
-        % my $docs = "https://mojolicious.github.io/$repo";
-        <div>
-          <h3><a href="<%= $docs %>/"><%= $name %></a></h3>
-          <ul role="list">
-            % for my $guide (qw(Introduction Routing Rendering Growing Cookbook)) {
-              <li><a href="<%= "$docs/$guide$ext" %>"><%= $guide %></a></li>
-            % }
-            <li><a href="<%= "$docs/$api" %>">API reference</a></li>
-          </ul>
-          <p>
-            % if ($name eq 'Python') {
-              <a href="https://pypi.org/project/mojolicious/">PyPI</a>
-            % }
-            % else {
-              <a href="https://www.npmjs.com/package/@mojojs/core">npm</a>
-            % }
-            <a href="<%= "$github/$repo" %>">GitHub</a>
-            <a href="<%= "$docs/$changes" %>">Changes</a>
-          </p>
-        </div>
-      % }
+      % my $docs = 'https://mojolicious.github.io/mojo.js';
+      <div>
+        <h3><a href="<%= $docs %>/">JavaScript</a></h3>
+        <ul role="list">
+          % for my $guide (qw(Introduction Routing Rendering Growing Cookbook)) {
+            <li><a href="<%= "$docs/$guide" %>"><%= $guide %></a></li>
+          % }
+          <li><a href="<%= $docs %>/api/">API reference</a></li>
+        </ul>
+        <p>
+          <a href="https://www.npmjs.com/package/@mojojs/core">npm</a>
+          <a href="<%= $github %>/mojo.js">GitHub</a>
+          <a href="<%= $docs %>/changelog">Changes</a>
+        </p>
+      </div>
     </div>
   </section>
 

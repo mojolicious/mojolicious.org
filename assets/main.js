@@ -12,7 +12,6 @@ import json from 'highlight.js/lib/languages/json';
 import mojolicious from 'highlight.js/lib/languages/mojolicious';
 import perl from 'highlight.js/lib/languages/perl';
 import plaintext from 'highlight.js/lib/languages/plaintext';
-import python from 'highlight.js/lib/languages/python';
 import sql from 'highlight.js/lib/languages/sql';
 import xml from 'highlight.js/lib/languages/xml';
 
@@ -23,7 +22,7 @@ function mojoliciousQuotes(hljs) {
   return language;
 }
 
-// Method calls, signatures and async/await should look the same as in JavaScript and Python
+// Method calls, signatures and async/await should look the same as in JavaScript
 function modernPerl(hljs) {
   const language = perl(hljs);
   language.contains.unshift(
@@ -43,16 +42,6 @@ function modernPerl(hljs) {
   return language;
 }
 
-// Decorators are method calls too, and not comments
-function friendlyPython(hljs) {
-  const language = python(hljs);
-  language.contains.unshift(
-    {begin: [/^[\t ]*@(?:\w+\.)*/, /\w+/], beginScope: {2: 'title.function'}},
-    {scope: 'title.class', match: /\b[A-Z]\w*(?=\()/}
-  );
-  return language;
-}
-
 const languages = {
   bash,
   css,
@@ -68,10 +57,6 @@ const languages = {
 for (const [name, language] of Object.entries(languages)) {
   hljs.registerLanguage(name, language);
 }
-
-// Perldoc relies on language detection, and there is no Python to be found in there
-hljs.registerLanguage('python', friendlyPython);
-hljs.configure({languages: Object.keys(languages)});
 hljs.highlightAll();
 
 const root = document.documentElement;

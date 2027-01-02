@@ -10,8 +10,8 @@
         const root = document.documentElement;
         const [, theme] = document.cookie.match(/\bmojo_theme=(dark|light)\b/) ?? [];
         root.dataset.bsTheme = theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const [, lang] = location.hash.match(/^#(perl|javascript|python)$/)
-          ?? document.cookie.match(/\bmojo_lang=(perl|javascript|python)\b/) ?? [];
+        const [, lang] = location.hash.match(/^#(perl|javascript)$/)
+          ?? document.cookie.match(/\bmojo_lang=(perl|javascript)\b/) ?? [];
         root.dataset.lang = lang ?? 'perl';
       }
     </script>
